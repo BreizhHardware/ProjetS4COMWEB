@@ -280,10 +280,10 @@ function searchDoctorByLocation($pdo, $location, $type = null): bool|string
     }
 
     if($type == null){
-        $query = $pdo->prepare("SELECT * FROM medecin WHERE CAST(m_postal AS TEXT) LIKE :postal");
+        $query = $pdo->prepare("SELECT m_name, m_surname, m_postal, m_specialty, m_phone FROM medecin WHERE CAST(m_postal AS TEXT) LIKE :postal");
         $query->bindParam(':postal', $postal);
     } else {
-        $query = $pdo->prepare("SELECT * FROM medecin WHERE (m_specialty = :type OR m_name = :type) AND CAST(m_postal AS TEXT) LIKE :postal");
+        $query = $pdo->prepare("SELECT m_name, m_surname, m_postal, m_specialty, m_phone FROM medecin WHERE (m_specialty = :type OR m_name = :type) AND CAST(m_postal AS TEXT) LIKE :postal");
         $query->bindParam(':type', $type);
         $query->bindParam(':postal', $postal);
     }

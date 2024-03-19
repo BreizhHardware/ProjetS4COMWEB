@@ -10,7 +10,6 @@ $request = explode('/', $request);
 $requestRessource = array_shift($request);
 $method = $_SERVER["REQUEST_METHOD"];
 
-
 parse_str(file_get_contents("php://input"), $_PUT);
 
 // Check if the request is a GET request and if the request is for a specific doctor or for a speciality or for a location
