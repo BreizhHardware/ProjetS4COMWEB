@@ -1,7 +1,7 @@
 console.log("utils.js loaded");
 
-function ajaxRequest(type, url, data, callback){
-    var xhr = new XMLHttpRequest();
+function ajaxRequest(type, url, callback, data){
+    let xhr = new XMLHttpRequest();
     xhr.open(type, url, true);
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
     xhr.setRequestHeader("Content-Type", "application/json");
