@@ -2,7 +2,7 @@
 type = document.getElementById("nom").value;
 postal = document.getElementById("postal").value;
 document.getElementById("button-addon2").addEventListener("click", function() {
-    ajaxRequest(GET,"src/API/test/search.php?type=" + type + "&postal=" + postal, displaySearchResults);
+    ajaxRequest('GET',"src/API/test/search.php?type=" + type + "&postal=" + postal, displaySearchResults);
 });
 
 function displaySearchResults(data) {

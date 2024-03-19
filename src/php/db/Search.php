@@ -271,66 +271,34 @@ function searchDoctor($pdo, $type): bool|string
 // searchDoctorByLocation search doctor by location and if provided type and return the result in JSON format
 function searchDoctorByLocation($pdo, $location, $type = null): bool|string
 {
-    // Check if the postal code is 2 long if so add a % to the end of the postal code and if not add a % to the end of the first 2 characters of the postal code
+    $postal = $location;
+
     if(strlen($location) != 2){
-        $postal = substr($location, 0, 2);
-        $postal = $postal.'%';
+        $postal = substr($location, 0, 2) . '%';
+    } else {
+        $postal = $location . '%';
     }
-    else{
-        $postal = $location.'%';
-    }
+
     if($type == null){
         $query = $pdo->prepare("SELECT * FROM medecin WHERE CAST(m_postal AS TEXT) LIKE :postal");
-        $query->bindParam(':location', $postal);
-        $query->execute();
-        $result = $query->fetchAll();
-        $count = 0;
-        foreach($result as $row){
-            $count++;
-        }
-        if($count == 0){
-            http_response_code(404);
-            return json_encode(array("message" => "Aucun résultat"));
-        }
-        else {
-            http_response_code(200);
-            return json_encode($result);
-        }
-    }
-    else{
-        $query = $pdo->prepare("SELECT * FROM medecin WHERE m_specialty = :type AND CAST(m_postal AS TEXT) LIKE :location");
-        $query->bindParam(':location', $postal);
+        $query->bindParam(':postal', $postal);
+    } else {
+        $query = $pdo->prepare("SELECT * FROM medecin WHERE (m_specialty = :type OR m_name = :type) AND CAST(m_postal AS TEXT) LIKE :postal");
         $query->bindParam(':type', $type);
-        $query->execute();
-        $result = $query->fetchAll();
-        $count = 0;
-        foreach($result as $row){
-            $count++;
-        }
-        if($count == 0){
-            $query = $pdo->prepare("SELECT * FROM medecin WHERE m_name = :type AND CAST(m_postal AS TEXT) LIKE :location");
-            $query->bindParam(':location', $postal);
-            $query->bindParam(':type', $type);
-            $query->execute();
-            $result = $query->fetchAll();
-            $count = 0;
-            foreach($result as $row){
-                $count++;
-            }
-            if($count == 0){
-                http_response_code(404);
-                return json_encode(array("message" => "Aucun résultat"));
-            }
-            else {
-                http_response_code(200);
-                return json_encode($result);
-            }
-        }
-        else {
-            http_response_code(200);
-            return json_encode($result);
-        }
+        $query->bindParam(':postal', $postal);
+    }
+
+    $query->execute();
+    $result = $query->fetchAll();
+
+    if(empty($result)){
+        http_response_code(404);
+        return json_encode(array("message" => "Aucun résultat"));
+    } else {
+        http_response_code(200);
+        return json_encode($result);
     }
 }
+
 
 ?>

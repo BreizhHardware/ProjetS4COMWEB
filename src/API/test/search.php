@@ -1,8 +1,9 @@
 <?php
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
-require_once 'src/php/db/dbconnect.php';
-require_once 'src/php/db/Search.php';
+require_once "../../php/constants.php";
+require_once '../../php/db/dbconnect.php';
+require_once '../../php/db/Search.php';
 $pdo = dbConnect();
 $request = $_SERVER['PATH_INFO'];
 $request = explode('/', $request);
