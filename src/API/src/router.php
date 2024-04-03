@@ -1,6 +1,9 @@
 <?php
 
+namespace src;
+
 require_once 'response.php';
+
 class Router
 {
 
@@ -24,7 +27,7 @@ class Router
         $this->endpoint = $_SERVER['PATH_INFO'];
     }
 
-    public function GET(string $route,array $args,callable $callback): void
+    public function GET(string $route, array $args, callable $callback): void
     {
         $this->routes['GET'][$route] = [
             'args' => $args,
@@ -32,7 +35,7 @@ class Router
         ];
     }
 
-    public function POST(string $route,array $args,callable $callback): void
+    public function POST(string $route, array $args, callable $callback): void
     {
         $this->routes['POST'][$route] = [
             'args' => $args,
@@ -40,7 +43,7 @@ class Router
         ];
     }
 
-    public function PUT(string $route,array $args,callable $callback): void
+    public function PUT(string $route, array $args, callable $callback): void
     {
         $this->routes['PUT'][$route] = [
             'args' => $args,
@@ -48,7 +51,7 @@ class Router
         ];
     }
 
-    public function DELETE(string $route,array $args,callable $callback): void
+    public function DELETE(string $route, array $args, callable $callback): void
     {
         $this->routes['DELETE'][$route] = [
             'args' => $args,
