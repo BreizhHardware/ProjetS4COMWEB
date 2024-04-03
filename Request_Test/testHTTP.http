@@ -1,4 +1,21 @@
+GET http://serveur-projet-s4.felix/src/API/requests.php/api/search?location=44&type=Généraliste
+Accept: application/json
+
+###
+GET http://serveur-projet-s4.felix/src/API/requests.php/api/search?location=44
+Accept: application/json
+
+###
 GET http://serveur-projet-s4.felix/src/API/requests.php/api/search?type=Généraliste
+Accept: application/json
+
+###
+
+GET http://serveur-projet-s4.felix/src/API/requests.php/api/rdv-time?id=1
+Accept: application/json
+
+###
+GET http://serveur-projet-s4.felix/src/API/requests.php/api/rdv-date?date=2024-03-18&id=1
 Accept: application/json
 
 ###

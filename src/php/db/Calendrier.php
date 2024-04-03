@@ -1,20 +1,24 @@
 <?php
 
-function selectRDVTimeByID($pdo, $id){
+require_once '../API/src/response.php';
+
+function selectRDVTimeByID($pdo, $id): void
+{
     $query = $pdo->prepare("SELECT * FROM rendez_vous WHERE rdv_id = :id");
     $query->bindParam(':id', $id);
     $query->execute();
     $result = $query->fetchAll();
 
     if (!empty($result)) {
-        return $result[0]['rdv_time'];
+        Response::HTTP200($result[0]['rdv_time']);
     } else {
-        return null;
+        Response::HTTP404(['error' => 'Rendez-vous not found']);
     }
 }
 
 
-function selectRDVForDate($pdo, $date, $medecin){
+function selectRDVForDate($pdo, $date, $medecin): void
+{
     $availableHours = array();
     $query = $pdo->prepare("select * from rendez_vous rdv join public.propose p using (rdv_id) where p.m_id = :m_id and rdv.rdv_date = :date AND rdv.p_id IS NULL ORDER BY rdv_time ASC");
     $query->bindParam(':date', $date);
@@ -24,9 +28,14 @@ function selectRDVForDate($pdo, $date, $medecin){
     foreach ($outerResult as $row) {
         array_push($availableHours, $row['rdv_id']);
     }
-    return $availableHours;
+    // Check if the array is empty
+    if (empty($availableHours)) {
+        Response::HTTP404(['error' => 'No available hours']);
+    }
+    Response::HTTP200($availableHours);
 }
 
+/*
 function displayRDVForDate($pdo, $date, $medecin){
     $availableHours = selectRDVForDate($pdo, $date, $medecin);
     if(!$availableHours){
@@ -78,5 +87,6 @@ function addRDVToDBThenRedirect($pdo, $rdv, $patient){
     //Redirect to the rdv.php page
     echo '<meta http-equiv="refresh" content="0;URL=../../../rdv.php">';
 }
+*/
 
 ?>
