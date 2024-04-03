@@ -1,7 +1,8 @@
 <?php
-require('src/php/constants.php');
+require_once('../../php/constants.php');
+require_once('../src/response.php');
 
-function dbConnect()
+/*function dbConnect()
 {
     try
     {
@@ -14,7 +15,7 @@ function dbConnect()
         return false;
     }
     return $db;
-}
+}*/
 
 
 function dbRequestRdvPraticien($pdo, $id){
@@ -33,9 +34,9 @@ function dbRequestRdvPraticien($pdo, $id){
     $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 
     if (!empty($result)) {
-        return $result;
+        Response::HTTP200($result);
     } else {
-        return null;
+        Response::HTTP404(["error" => "No data found"]);
     }
 
 }

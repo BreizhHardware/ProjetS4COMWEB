@@ -4,6 +4,7 @@ require_once 'src/router.php';
 require_once '../php/constants.php';
 require_once '../php/db/dbconnect.php';
 require_once '../php/db/Search.php';
+require_once 'test/database.php';
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
 $pdo = dbConnect();
@@ -41,6 +42,11 @@ $router->PUT('/api/requests', ["test"], function($test){
 
 $router->DELETE('/api/requests', ["test"], function($test){
     echo json_encode($test);
+});
+
+$router->GET('/api/rdv-praticient', ["id"], function($id){
+    global $pdo;
+    dbRequestRdvPraticien($pdo, $id);
 });
 
 $router->run();
