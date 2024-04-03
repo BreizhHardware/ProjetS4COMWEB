@@ -16,20 +16,19 @@ $router->GET('/api/requests', ["test"], function($test){
     echo json_encode($test);
 });
 
-$router->GET('/api/search', ["type", "location"], function($type = null, $location = null){
+$router->GET('/api/search-type', ["type"], function($type){
     global $pdo;
-    if ($type && $location){
-        searchDoctorByLocation($pdo, $location, $type);
-    }
-    else if ($type){
-        searchDoctor($pdo, $type);
-    }
-    else if ($location) {
-        searchDoctorByLocation($pdo, $location);
-    }
-    else {
-        echo json_encode([]);
-    }
+    searchDoctor($pdo, $type);
+});
+
+$router->GET('/api/search-location', ["location"], function($location){
+    global $pdo;
+    searchDoctorByLocation($pdo, $location);
+});
+
+$router->GET('/api/search', ["type", "location"], function($type, $location){
+    global $pdo;
+    searchDoctorByLocation($pdo, $location, $type);
 });
 
 $router->GET('/api/rdv-time', ["id"], function($id){
