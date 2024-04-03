@@ -52,6 +52,9 @@ class Response
         header('Cache-control: no-store, no-cache, must-revalidate');
         header('Pragma: no-cache');
         http_response_code(405);
+
+        
+
         echo json_encode($data);
     }
 }

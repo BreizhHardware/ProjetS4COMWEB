@@ -61,9 +61,10 @@ class Router
         $this->method();
         $this->endpoint();
 
-        #error_log($this->method);
-        #error_log($this->endpoint);
-        #error_log(json_encode($this->routes));
+        #error_log("═══════════ Request Received ═══════════");
+        #error_log(" method : ".$this->method);
+        #error_log(" endpoint : ".$this->endpoint);
+        #error_log("════════════════════════════════════════");
 
         switch ($this->method) {
             case 'GET':
