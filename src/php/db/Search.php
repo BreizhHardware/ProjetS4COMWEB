@@ -1,4 +1,5 @@
 <?php
+/*
 function search($pdo, $nom, $postal){
     if($_POST["nom"] == null && $_POST["postal"] == null){
         echo '<p class="ms-5 mt-2 fw-bold">Veuillez entrer un nom ou un lieu</p>';
@@ -224,5 +225,80 @@ function search($pdo, $nom, $postal){
         }
     }
 }
+
+
+*/
+// searchDoctor search doctor by name or specialty and return the result in JSON format
+function searchDoctor($pdo, $type): bool|string
+{
+    $query = $pdo->prepare("SELECT m_name, m_surname, m_postal, m_specialty, m_phone FROM medecin WHERE m_specialty = :type");
+    $query->bindParam(':type', $type);
+    $query->execute();
+    $result = $query->fetchAll();
+    // Check if the query returned any result
+    $count = 0;
+    foreach($result as $row){
+        $count++;
+    }
+    if($count == 0){
+        $query = $pdo->prepare("SELECT m_name, m_surname, m_postal, m_specialty, m_phone FROM medecin WHERE m_name = :type");
+        $query->bindParam(':type', $type);
+        $query->execute();
+        $result = $query->fetchAll();
+        $count = 0;
+        foreach($result as $row){
+            $count++;
+        }
+        // If the query returned no result return an 404 error
+        if($count == 0){
+            http_response_code(404);
+            // Return the json_encode array
+            return json_encode(array("message" => "Aucun résultat"));
+        }
+        // Else return the result with a 200 code
+        else {
+            http_response_code(200);
+            // Return the json_encode array
+            return json_encode($result);
+        }
+    }
+    else {
+        http_response_code(200);
+        return json_encode($result);
+    }
+}
+
+// searchDoctorByLocation search doctor by location and if provided type and return the result in JSON format
+function searchDoctorByLocation($pdo, $location, $type = null): bool|string
+{
+    $postal = $location;
+
+    if(strlen($location) != 2){
+        $postal = substr($location, 0, 2) . '%';
+    } else {
+        $postal = $location . '%';
+    }
+
+    if($type == null){
+        $query = $pdo->prepare("SELECT m_name, m_surname, m_postal, m_specialty, m_phone FROM medecin WHERE CAST(m_postal AS TEXT) LIKE :postal");
+        $query->bindParam(':postal', $postal);
+    } else {
+        $query = $pdo->prepare("SELECT m_name, m_surname, m_postal, m_specialty, m_phone FROM medecin WHERE (m_specialty = :type OR m_name = :type) AND CAST(m_postal AS TEXT) LIKE :postal");
+        $query->bindParam(':type', $type);
+        $query->bindParam(':postal', $postal);
+    }
+
+    $query->execute();
+    $result = $query->fetchAll();
+
+    if(empty($result)){
+        http_response_code(404);
+        return json_encode(array("message" => "Aucun résultat"));
+    } else {
+        http_response_code(200);
+        return json_encode($result);
+    }
+}
+
 
 ?>

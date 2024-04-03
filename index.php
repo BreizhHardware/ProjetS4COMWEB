@@ -9,6 +9,7 @@
    <link href="https://fonts.googleapis.com/css2?family=Just+Me+Again+Down+Here&family=Open+Sans&display=swap" rel="stylesheet">
    <link rel="stylesheet" href="src/css/styles.css">
    <script src="src/js/AJAX/utils.js" defer></script>
+   <script src="src/js/AJAX/index.js" defer></script>
    <link rel="icon" href="src/img/favicon.png" type="image/x-icon"/>
  </head>
  <body>

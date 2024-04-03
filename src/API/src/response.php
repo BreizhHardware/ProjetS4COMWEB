@@ -1,5 +1,6 @@
 <?php
 
+namespace src;
 class Response
 {
     public static function HTTP200($data): void
@@ -19,6 +20,7 @@ class Response
         http_response_code(201);
         echo json_encode($data);
     }
+
     public static function HTTP400($data): void
     {
         header('Content-Type: application/json; charset=utf-8');
@@ -53,7 +55,6 @@ class Response
         header('Pragma: no-cache');
         http_response_code(405);
 
-        
 
         echo json_encode($data);
     }

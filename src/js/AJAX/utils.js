@@ -1,5 +1,6 @@
 console.log("utils.js loaded");
 
+
 function ajaxRequest(type, url, callback, data = null){
     let xhr = new XMLHttpRequest();
     if (type == 'GET' && data != null)
