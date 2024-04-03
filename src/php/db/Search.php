@@ -231,7 +231,7 @@ function search($pdo, $nom, $postal){
 // searchDoctor search doctor by name or specialty and return the result in JSON format
 function searchDoctor($pdo, $type): bool|string
 {
-    $query = $pdo->prepare("SELECT * FROM medecin WHERE m_specialty = :type");
+    $query = $pdo->prepare("SELECT m_name, m_surname, m_postal, m_specialty, m_phone FROM medecin WHERE m_specialty = :type");
     $query->bindParam(':type', $type);
     $query->execute();
     $result = $query->fetchAll();
@@ -241,7 +241,7 @@ function searchDoctor($pdo, $type): bool|string
         $count++;
     }
     if($count == 0){
-        $query = $pdo->prepare("SELECT * FROM medecin WHERE m_name = :type");
+        $query = $pdo->prepare("SELECT m_name, m_surname, m_postal, m_specialty, m_phone FROM medecin WHERE m_name = :type");
         $query->bindParam(':type', $type);
         $query->execute();
         $result = $query->fetchAll();
