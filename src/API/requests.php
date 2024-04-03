@@ -1,7 +1,5 @@
 <?php
 
-use src\Router;
-
 require_once 'src/router.php';
 
 $router = new Router();
