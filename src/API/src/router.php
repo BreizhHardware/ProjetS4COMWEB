@@ -1,6 +1,5 @@
 <?php
 
-namespace src;
 
 require_once 'response.php';
 

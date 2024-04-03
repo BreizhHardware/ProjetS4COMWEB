@@ -1,6 +1,5 @@
 <?php
 
-namespace src;
 class Response
 {
     public static function HTTP200($data): void
