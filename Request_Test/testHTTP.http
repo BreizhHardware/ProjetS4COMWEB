@@ -1,0 +1,4 @@
+GET http://serveur-projet-s4.felix/src/API/requests.php/api/search?type=Généraliste
+Accept: application/json
+
+###
