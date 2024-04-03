@@ -49,4 +49,6 @@ $router->GET('/api/rdv-praticient', ["id"], function($id){
     dbRequestRdvPraticien($pdo, $id);
 });
 
+
+
 $router->run();
