@@ -11,7 +11,7 @@ Accept: application/json
 
 ###
 
-GET http://serveur-projet-s4.felix/src/API/requests.php/api/rdv-time?id=1
+GET http://serveur-projet-s4.felix/src/API/requests.php/api/rdv-available?id=1
 Accept: application/json
 
 ###

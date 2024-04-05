@@ -36,7 +36,7 @@ $router->GET('/api/rdv', ["id"], function($id){
     getNumberOfRDVByMedecin($pdo, $id);
 });
 
-$router->GET('/api/rdv-time', ["id"], function($id){
+$router->GET('/api/rdv-available', ["id"], function($id){
     global $pdo;
     selectRDVTimeByID($pdo, $id);
 });
