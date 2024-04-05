@@ -4,16 +4,15 @@ require_once '../API/src/response.php';
 
 function selectRDVTimeByID($pdo, $id): void
 {
-    $query = $pdo->prepare("SELECT * FROM rendez_vous WHERE rdv_id = :id");
+    // Display all the RDV from a medecin from today date
+    $query = $pdo->prepare("SELECT * FROM propose WHERE m_id = :id");
     $query->bindParam(':id', $id);
     $query->execute();
     $result = $query->fetchAll();
-
-    if (!empty($result)) {
-        Response::HTTP200($result[0]['rdv_time']);
-    } else {
-        Response::HTTP404(['error' => 'Rendez-vous not found']);
+    if (empty($result)) {
+        Response::HTTP404(['error' => 'No RDV found']);
     }
+    Response::HTTP200($result);
 }
 
 

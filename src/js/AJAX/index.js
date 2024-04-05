@@ -4,7 +4,7 @@ function displaySearchResults(data) {
     let container = document.getElementById("content");
     container.innerHTML = "";
     let mainDiv = document.createElement("div");
-    mainDiv.classList.add("d-flex", "flex-row", "flex-wrap", "mx-5", "gap-5");
+    mainDiv.classList.add("d-flex", "flex-row", "flex-wrap", "mx-5", "gap-5", "justify-content-center");
     let count = 0;
     data.forEach(function(element) {
         count++;
@@ -21,8 +21,6 @@ function displaySearchResults(data) {
                         <h5 class="card-title">${element.m_surname} ${element.m_name}</h5>
                         <h6 class="card-subtitle mb-2 text-body-secondary">${element.m_specialty}</h6>
                         <p class="card-text">Code Postal: ${element.m_postal}</p>
-                        <!-- Affiche le nombre de disponibilités -->
-                        <p class="card-text">Disponibilités: ${element.m_availabilities}</p>
                         <button type="submit" class="btn btn-danger">Prendre rendez-vous</button>
                     </div>
                 </div>
