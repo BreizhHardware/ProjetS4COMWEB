@@ -2,7 +2,7 @@ GET http://serveur-projet-s4.felix/src/API/requests.php/api/search?type=Généra
 Accept: application/json
 
 ###
-GET http://serveur-projet-s4.felix/src/API/requests.php/api/search-location?location=44
+GET http://serveur-projet-s4.felix/src/API/requests.php/api/search-postal?postal=44
 Accept: application/json
 
 ###
@@ -16,6 +16,11 @@ Accept: application/json
 
 ###
 GET http://serveur-projet-s4.felix/src/API/requests.php/api/rdv-date?date=2024-03-18&id=1
+Accept: application/json
+
+###
+
+GET http://serveur-projet-s4.felix/src/API/requests.php/api/search?type=G%C3%A9n%C3%A9raliste&postal=35
 Accept: application/json
 
 ###

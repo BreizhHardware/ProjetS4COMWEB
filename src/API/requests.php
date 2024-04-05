@@ -21,14 +21,19 @@ $router->GET('/api/search-type', ["type"], function($type){
     searchDoctor($pdo, $type);
 });
 
-$router->GET('/api/search-location', ["location"], function($location){
+$router->GET('/api/search-postal', ["postal"], function($postal){
     global $pdo;
-    searchDoctorByLocation($pdo, $location);
+    searchDoctorByLocation($pdo, $postal);
 });
 
-$router->GET('/api/search', ["type", "location"], function($type, $location){
+$router->GET('/api/search', ["type", "postal"], function($type, $postal){
     global $pdo;
-    searchDoctorByLocation($pdo, $location, $type);
+    searchDoctorByLocation($pdo, $postal, $type);
+});
+
+$router->GET('/api/rdv', ["id"], function($id){
+    global $pdo;
+    getNumberOfRDVByMedecin($pdo, $id);
 });
 
 $router->GET('/api/rdv-time', ["id"], function($id){

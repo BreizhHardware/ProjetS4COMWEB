@@ -296,5 +296,22 @@ function searchDoctorByLocation($pdo, $location, $type = null): void
     }
 }
 
+function getNumberOfRDVByMedecin($pdo, $id): void
+{
+    $query = $pdo->prepare("SELECT * FROM propose WHERE m_id = :id");
+    $query->bindParam(':id', $id);
+    $query->execute();
+    $result = $query->fetchAll();
+    $count = 0;
+    foreach($result as $row){
+        $count++;
+    }
+    if($count == 0){
+        Response::HTTP404(['error' => "Aucun rendez-vous"]);
+    }
+    else {
+        Response::HTTP200(['count' => $count]);
+    }
+}
 
 ?>
