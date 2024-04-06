@@ -24,3 +24,8 @@ GET http://serveur-projet-s4.felix/src/API/requests.php/api/search?type=G%C3%A9n
 Accept: application/json
 
 ###
+
+GET http://serveur-projet-s4.felix/src/API/requests.php/api/praticien?id=1
+Accept: application/json
+
+###

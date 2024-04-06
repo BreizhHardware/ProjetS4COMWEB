@@ -46,6 +46,11 @@ $router->GET('/api/rdv-date', ["date", "id"], function($date, $id){
     selectRDVForDate($pdo, $date, $id);
 });
 
+$router->GET('/api/praticien', ["id"], function($id){
+    global $pdo;
+    getPraticienDetails($pdo, $id);
+});
+
 $router->POST('/api/requests', ["test"], function($test){
     echo json_encode($test);
 });

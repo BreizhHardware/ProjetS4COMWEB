@@ -21,7 +21,7 @@ function displaySearchResults(data) {
                         <h5 class="card-title">${element.m_surname} ${element.m_name}</h5>
                         <h6 class="card-subtitle mb-2 text-body-secondary">${element.m_specialty}</h6>
                         <p class="card-text">Code Postal: ${element.m_postal}</p>
-                        <button type="submit" class="btn btn-danger">Prendre rendez-vous</button>
+                        <button type="submit" class="btn btn-danger" id="m-id-${element.m_id}">Prendre rendez-vous</button>
                     </div>
                 </div>
             </div>`;
@@ -35,6 +35,7 @@ function displaySearchResults(data) {
         let resultText = document.createElement("h1");
         resultText.textContent = count + " résultats";
         container.insertBefore(resultText, mainDiv);
+        attachRDVEventListener();
     }
 }
 
@@ -57,30 +58,117 @@ function displaySearchTopBar(){
     attachSearchEventListener();
 }
 
-function performSearch(event){
+function displayRDVForDate(data) {
+    let container = document.getElementById("rdv-list");
+    container.innerHTML = "";
+    let count = 0;
+    data.forEach(function(element) {
+        let card = document.createElement("div");
+        card.classList.add("card");
+        element.rdv_time = element.rdv_time.slice(0, 5);
+        card.innerHTML = `
+        <div class="card-body">
+            <h5 class="card-title">${element.rdv_time}</h5>
+            <p class="card-text">Addresse: ${element.l_adress} <br>
+            Ville: ${element.l_city} ${element.l_postal}</p>
+        </div>`;
+        container.appendChild(card);
+        count++;
+    });
+    if(count === 0) {
+        container.innerHTML = "<h1>Aucun rendez-vous</h1>";
+    }
+    else {
+        let resultText = document.createElement("h1");
+        resultText.textContent = count + " rendez-vous";
+        container.insertBefore(resultText, container.firstChild);
+    }
+}
+
+function displayCalendar(data) {
+    let container = document.getElementById("content");
+    container.innerHTML = "";
+    let mainDiv = document.createElement("div");
+    mainDiv.classList.add("row");
+
+    // Colonne de gauche
+    let leftCol = document.createElement("div");
+    leftCol.classList.add("col", "h-100", "border-dark", "border-3", "justify-content-center", "text-center", "ms-3");
+    let leftDiv = document.createElement("div");
+    leftDiv.classList.add("d-flex", "flex-column", "justify-content-center", "gap-6");
+
+    // Calendrier de sélection de date
+    let form = document.createElement("form");
+    form.classList.add("mt-3");
+    let label = document.createElement("label");
+    label.setAttribute("for", "date");
+    label.textContent = "Choisissez une date :";
+    form.appendChild(label);
+    let input = document.createElement("input");
+    input.setAttribute("type", "date");
+    input.setAttribute("name", "start");
+    input.setAttribute("id", "date");
+    input.classList.add("mt-2", "form-control");
+    form.appendChild(input);
+    let submit = document.createElement("input");
+    submit.setAttribute("type", "submit");
+    submit.setAttribute("value", "Valider");
+    submit.classList.add("mt-2", "btn", "btn-outline-danger");
+    form.appendChild(submit);
+    leftDiv.appendChild(form);
+
+    // Carte du médecin
+    let medecinCard = document.createElement("div");
+    medecinCard.classList.add("card", "w-50", "mx-auto");
+    console.log(data);
+    medecinCard.innerHTML = `
+        <img src="src/img/Medecin_test.jpeg" class="card-img-top" alt="doctor">
+        <div class="card-body">
+            <h5 class="card-title">${data[0].m_surname} ${data[0].m_name}</h5>
+            <h6 class="card-subtitle mb-2 text-body-secondary">${data[0].m_specialty}</h6>
+            <p class="card-text">Code Postal: ${data[0].m_postal}</p>
+        </div>`;
+    leftDiv.appendChild(medecinCard);
+
+    leftCol.appendChild(leftDiv);
+    mainDiv.appendChild(leftCol);
+
+    // Colonne de droite
+    let rightCol = document.createElement("div");
+    rightCol.classList.add("col-8", "h-100", "border-start", "border-dark", "border-3", "me-3");
+
+    // Liste des rendez-vous
+    let rdvList = document.createElement("div");
+    rdvList.classList.add("mt-3", "d-flex", "flex-column", "gap-3");
+    rdvList.id = "rdv-list";
+    rightCol.appendChild(rdvList);
+
+    mainDiv.appendChild(rightCol);
+    container.appendChild(mainDiv);
+    displayRDVForDate(data);
+}
+
+function performSearch(event) {
     event.preventDefault();
     let type = document.getElementById("nom").value;
     let postal = document.getElementById("postal").value;
-    if(postal === ""){
-        if(type === "") {
+    if (postal === "") {
+        if (type === "") {
             alert("Veuillez remplir au moins un champ");
             return;
-        }
-        else{
-            ajaxRequest('GET', "src/API/requests.php/api/search-type?type=" + type, function (data){
+        } else {
+            ajaxRequest('GET', "src/API/requests.php/api/search-type?type=" + type, function (data) {
                 displaySearchResults(data);
                 displaySearchTopBar();
             })
         }
-    }
-    else if(type === "") {
-        ajaxRequest('GET', "src/API/requests.php/api/search-postal?postal=" + postal, function (data){
+    } else if (type === "") {
+        ajaxRequest('GET', "src/API/requests.php/api/search-postal?postal=" + postal, function (data) {
             displaySearchResults(data);
             displaySearchTopBar();
         });
-    }
-    else{
-        ajaxRequest('GET', "src/API/requests.php/api/search?type=" + type + "&postal=" + postal, function(data){
+    } else {
+        ajaxRequest('GET', "src/API/requests.php/api/search?type=" + type + "&postal=" + postal, function (data) {
             displaySearchResults(data);
             displaySearchTopBar();
         });
@@ -88,11 +176,23 @@ function performSearch(event){
 }
 
 function attachSearchEventListener() {
-    document.getElementById("recherche").addEventListener("click", function(event) {
+    document.getElementById("recherche").addEventListener("click", function (event) {
         performSearch(event);
     });
 }
 
-
+function attachRDVEventListener() {
+    let buttons = document.querySelectorAll("button[id^='m-id-']");
+    buttons.forEach(function (button) {
+        button.addEventListener("click", function (event) {
+            let id = event.target.id.split("-")[2]
+            let today = new Date();
+            let date = today.getFullYear() + "-" + (today.getMonth() + 1).toString().padStart(2, "0") + "-" + today.getDate().toString().padStart(2, "0");
+            ajaxRequest('GET', "src/API/requests.php/api/rdv-date?date=" + date + "&id=" + id, function (data) {
+                displayCalendar(data);
+            });
+        });
+    });
+}
 
 attachSearchEventListener();
