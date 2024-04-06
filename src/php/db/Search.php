@@ -4,7 +4,7 @@ require_once '../API/src/response.php';
 // searchDoctor search doctor by name or specialty and return the result in JSON format
 function searchDoctor($pdo, $type): void
 {
-    $query = $pdo->prepare("SELECT m_name, m_surname, m_postal, m_specialty, m_phone FROM medecin WHERE m_specialty = :type");
+    $query = $pdo->prepare("SELECT m_name, m_surname, m_postal, m_specialty, m_phone, m_id FROM medecin WHERE m_specialty = :type");
     $query->bindParam(':type', $type);
     $query->execute();
     $result = $query->fetchAll();
@@ -14,7 +14,7 @@ function searchDoctor($pdo, $type): void
         $count++;
     }
     if($count == 0){
-        $query = $pdo->prepare("SELECT m_name, m_surname, m_postal, m_specialty, m_phone FROM medecin WHERE m_name = :type");
+        $query = $pdo->prepare("SELECT m_name, m_surname, m_postal, m_specialty, m_phone, m_id FROM medecin WHERE m_name = :type");
         $query->bindParam(':type', $type);
         $query->execute();
         $result = $query->fetchAll();
@@ -49,10 +49,10 @@ function searchDoctorByLocation($pdo, $location, $type = null): void
     }
 
     if($type == null){
-        $query = $pdo->prepare("SELECT m_name, m_surname, m_postal, m_specialty, m_phone FROM medecin WHERE CAST(m_postal AS TEXT) LIKE :postal");
+        $query = $pdo->prepare("SELECT m_name, m_surname, m_postal, m_specialty, m_phone, m_id FROM medecin WHERE CAST(m_postal AS TEXT) LIKE :postal");
         $query->bindParam(':postal', $postal);
     } else {
-        $query = $pdo->prepare("SELECT m_name, m_surname, m_postal, m_specialty, m_phone FROM medecin WHERE (m_specialty = :type OR m_name = :type) AND CAST(m_postal AS TEXT) LIKE :postal");
+        $query = $pdo->prepare("SELECT m_name, m_surname, m_postal, m_specialty, m_phone, m_id FROM medecin WHERE (m_specialty = :type OR m_name = :type) AND CAST(m_postal AS TEXT) LIKE :postal");
         $query->bindParam(':type', $type);
         $query->bindParam(':postal', $postal);
     }
