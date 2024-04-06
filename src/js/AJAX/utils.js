@@ -11,14 +11,10 @@ function ajaxRequest(type, url, callback, data = null){
         switch (xhr.status) {
             case 200:
             case 201:
-                /*
-                console.log(xhr.responseText);
-                console.log(JSON.parse(xhr.responseText));
-                 */
                 callback(JSON.parse(xhr.responseText));
                 break;
             case 404:
-                alert("404");
+                alert("404 Aucun résultat trouvé");
                 break;
             case 403:
                 alert("403");

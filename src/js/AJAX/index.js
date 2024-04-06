@@ -11,7 +11,6 @@ function displaySearchResults(data) {
         let card = document.createElement("div");
         card.classList.add("card", "w-25");
         card.innerHTML = `
-        <div class="card mb-3">
             <div class="row g-0">
                 <div class="col-md-4">
                     <img src="src/img/Medecin_test.jpeg" alt="doctor" class="img-fluid rounded-start" width="300" height="300">
@@ -23,8 +22,7 @@ function displaySearchResults(data) {
                         <p class="card-text">Code Postal: ${element.m_postal}</p>
                         <button type="submit" class="btn btn-danger" id="m-id-${element.m_id}">Prendre rendez-vous</button>
                     </div>
-                </div>
-            </div>`;
+                </div>`;
         mainDiv.appendChild(card);
     });
     container.appendChild(mainDiv);
@@ -63,17 +61,23 @@ function displayRDVForDate(data) {
     container.innerHTML = "";
     let count = 0;
     data.forEach(function(element) {
-        let card = document.createElement("div");
-        card.classList.add("card");
-        element.rdv_time = element.rdv_time.slice(0, 5);
-        card.innerHTML = `
-        <div class="card-body">
-            <h5 class="card-title">${element.rdv_time}</h5>
-            <p class="card-text">Addresse: ${element.l_adress} <br>
-            Ville: ${element.l_city} ${element.l_postal}</p>
-        </div>`;
-        container.appendChild(card);
-        count++;
+        try{
+            let card = document.createElement("div");
+            card.classList.add("card");
+            element.rdv_time = element.rdv_time.slice(0, 5);
+            card.innerHTML = `
+            <div class="card-body">
+                <h5 class="card-title">${element.rdv_time}</h5>
+                <p class="card-text">Adresse: ${element.l_adress} <br>
+                Ville: ${element.l_city} ${element.l_postal}</p>
+                <button type="submit" class="btn btn-danger" id="rdv-id-${element.rdv_id}">Prendre ce rendez-vous</button>
+            </div>`;
+            container.appendChild(card);
+            count++;
+        } catch (e) {
+            //Do nothing
+            //console.error(e);
+        }
     });
     if(count === 0) {
         container.innerHTML = "<h1>Aucun rendez-vous</h1>";
@@ -100,6 +104,7 @@ function displayCalendar(data) {
     // Calendrier de sélection de date
     let form = document.createElement("form");
     form.classList.add("mt-3");
+    form.id = "date-selection-form";
     let label = document.createElement("label");
     label.setAttribute("for", "date");
     label.textContent = "Choisissez une date :";
@@ -119,14 +124,19 @@ function displayCalendar(data) {
 
     // Carte du médecin
     let medecinCard = document.createElement("div");
-    medecinCard.classList.add("card", "w-50", "mx-auto");
-    console.log(data);
+    medecinCard.classList.add("card", "mx-auto", "d-flex", "flex-row");
     medecinCard.innerHTML = `
-        <img src="src/img/Medecin_test.jpeg" class="card-img-top" alt="doctor">
-        <div class="card-body">
-            <h5 class="card-title">${data[0].m_surname} ${data[0].m_name}</h5>
-            <h6 class="card-subtitle mb-2 text-body-secondary">${data[0].m_specialty}</h6>
-            <p class="card-text">Code Postal: ${data[0].m_postal}</p>
+        <div class="row g-0">
+            <div class="col-md-4">
+                <img src="src/img/Medecin_test.jpeg" class="img-fluid rounded-start" alt="doctor" width="300" height="300">
+            </div>
+            <div class="col-md-8">
+                <div class="card-body">
+                    <h5 class="card-title">${data[0].m_surname} ${data[0].m_name}</h5>
+                    <h6 class="card-subtitle mb-2 text-body-secondary">${data[0].m_specialty}</h6>
+                    <p class="card-text">Code Postal: ${data[0].m_postal}</p>
+                </div>
+            </div>
         </div>`;
     leftDiv.appendChild(medecinCard);
 
@@ -146,6 +156,14 @@ function displayCalendar(data) {
     mainDiv.appendChild(rightCol);
     container.appendChild(mainDiv);
     displayRDVForDate(data);
+    document.getElementById("date-selection-form").addEventListener("submit", function(event) {
+        event.preventDefault();
+        let date = document.getElementById("date").value;
+        let id = data[0].m_id; // Assuming 'data' is accessible in this scope and contains the doctor's details
+        ajaxRequest('GET', "src/API/requests.php/api/rdv-date?date=" + date + "&id=" + id, function (data) {
+            displayRDVForDate(data);
+        });
+    });
 }
 
 function performSearch(event) {
