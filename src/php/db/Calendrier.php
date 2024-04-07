@@ -53,6 +53,15 @@ function getPraticienDetails($pdo, $id): void
     Response::HTTP200($result);
 }
 
+function takeRDV($pdo, $rdv_id, $patient_id): void
+{
+    $query = $pdo->prepare("UPDATE rendez_vous SET p_id = :p_id WHERE rdv_id = :rdv_id");
+    $query->bindParam(':p_id', $patient_id);
+    $query->bindParam(':rdv_id', $rdv_id);
+    $query->execute();
+    Response::HTTP200(['success' => 'RDV taken']);
+}
+
 /*
 function displayRDVForDate($pdo, $date, $medecin){
     $availableHours = selectRDVForDate($pdo, $date, $medecin);

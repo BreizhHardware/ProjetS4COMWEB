@@ -86,6 +86,7 @@ function displayRDVForDate(data) {
         let resultText = document.createElement("h1");
         resultText.textContent = count + " rendez-vous";
         container.insertBefore(resultText, container.firstChild);
+        attachPrendreRDVEventListener();
     }
 }
 
@@ -208,6 +209,22 @@ function attachRDVEventListener() {
             let date = today.getFullYear() + "-" + (today.getMonth() + 1).toString().padStart(2, "0") + "-" + today.getDate().toString().padStart(2, "0");
             ajaxRequest('GET', "src/API/requests.php/api/rdv-date?date=" + date + "&id=" + id, function (data) {
                 displayCalendar(data);
+            });
+        });
+    });
+}
+
+function attachPrendreRDVEventListener() {
+    let buttons = document.querySelectorAll("button[id^='rdv-id-']");
+    buttons.forEach(function (button) {
+        button.addEventListener("click", function (event) {
+            let RDVid = event.target.id.split("-")[2];
+            ajaxRequest('POST', "src/API/requests.php/api/rdv" + "?rdv-id=" + RDVid + "&patient-id=" + 1, function (data) {
+                if (data.success) {
+                    alert("Rendez-vous pris avec succès");
+                } else {
+                    alert("Erreur lors de la prise de rendez-vous");
+                }
             });
         });
     });

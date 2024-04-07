@@ -29,3 +29,8 @@ GET http://serveur-projet-s4.felix/src/API/requests.php/api/praticien?id=1
 Accept: application/json
 
 ###
+
+POST http://serveur-projet-s4.felix/src/API/requests.php/api/take-rdv?rdv-id=64553&patient-id=1
+Accept: application/json
+
+###
