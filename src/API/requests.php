@@ -51,7 +51,7 @@ $router->GET('/api/praticien', ["id"], function($id){
     getPraticienDetails($pdo, $id);
 });
 
-$router->PUT('/api/rdv', ["rdv-id", "patient-id"], function($rdv_id, $patient_id){
+$router->PUT('/api/rdv', ["rdv_id", "patient_id"], function($rdv_id, $patient_id){
     global $pdo;
     takeRDV($pdo, $rdv_id, $patient_id);
 });
