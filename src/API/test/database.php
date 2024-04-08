@@ -40,6 +40,49 @@ function dbRequestRdvPraticien($pdo, $id){
 
 }
 
+function dbRequestRdvPatient($pdo, $id){
+    $statement = $pdo->prepare("SELECT rdv_date, rdv_time, concat(m_name, ' ', m_surname) as medecin, medecin.m_specialty, medecin.m_id, concat(p_name, ' ', p_surname) as patient, l_adress as adresse, concat(l_postal, ' ', l_city) as ville
+    FROM rendez_vous
+    INNER JOIN patient ON rendez_vous.p_id = patient.p_id
+    INNER JOIN propose ON rendez_vous.rdv_id = propose.rdv_id
+    INNER JOIN medecin ON propose.m_id = medecin.m_id
+    INNER JOIN lieu on lieu.l_id = rendez_vous.l_id
+    
+    WHERE NOW() <= (rdv_date + rdv_time) AND patient.p_id = :id
+    ORDER BY rdv_date, rdv_time ASC");
+
+    $statement->bindParam(':id', $id);
+    $statement->execute();
+    $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+
+    if (!empty($result)) {
+        Response::HTTP200($result);
+    } else {
+        Response::HTTP404(["error" => "No data found"]);
+    }
+}
+
+function getPastRdvByPatient($pdo, $id){
+    $statement = $pdo->prepare("SELECT rdv_date, rdv_time, concat(m_name, ' ', m_surname) as medecin, medecin.m_specialty, medecin.m_id, concat(p_name, ' ', p_surname) as patient, l_adress as adresse, concat(l_postal, ' ', l_city) as ville
+    FROM rendez_vous
+    INNER JOIN patient ON rendez_vous.p_id = patient.p_id
+    INNER JOIN propose ON rendez_vous.rdv_id = propose.rdv_id
+    INNER JOIN medecin ON propose.m_id = medecin.m_id
+    INNER JOIN lieu on lieu.l_id = rendez_vous.l_id
+    
+    WHERE NOW() > (rdv_date + rdv_time) AND patient.p_id = :id
+    ORDER BY rdv_date, rdv_time ASC");
+    $statement->bindParam(':id', $id);
+    $statement->execute();
+    $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+
+    if (!empty($result)) {
+        Response::HTTP200($result);
+    } else {
+        Response::HTTP404(["error" => "No data found"]);
+    }
+}
+
 function getLieuID($pdo, $adress, $postal, $city){
     $statement = $pdo->prepare("SELECT l_id FROM lieu WHERE l_adress = :adress AND l_city = :city AND l_postal = :postal");
     $statement->bindParam(':adress', $adress);
@@ -61,9 +104,9 @@ function getAllLieux($pdo){
     $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 
     if (!empty($result)) {
-        return $result;
+        Response::HTTP200($result);
     } else {
-        return null;
+        Response::HTTP404(["error" => "No data found"]);
     }
 }
 
@@ -86,21 +129,22 @@ function CreateRDV($pdo, $medID, $date, $time, $lieu){
         $statement->bindParam(':medID', $medID);
         $statement->bindParam(':rdvID', $rdvID);
         $statement->execute();
-        return true;
+        Response::HTTP200(["Success" => "RDV created"]);
     }
-    return false;
+    Response::HTTP404(["Error" => "Lieu not found"]);
 }
 
-function DeleteEmptyRdv($pdo, $id){
+function DeleteEmptyRdv($pdo, $id)
+{
     $statement = $pdo->prepare("SELECT p_id FROM rendez_vous WHERE rdv_id = :id");
     $statement->bindParam(':id', $id);
     $statement->execute();
     $result = $statement->fetch(PDO::FETCH_ASSOC);
-    if($result['p_id'] == null){
+    if ($result['p_id'] == null) {
         $statement = $pdo->prepare("DELETE FROM rendez_vous WHERE rdv_id = :id");
         $statement->bindParam(':id', $id);
         $statement->execute();
-        return true;
+        Response::HTTP200(["Success" => "RDV deleted"]);
     }
-    return false;
+    Response::HTTP403(["Forbidden" => "This RDV is not empty"]);
 }
