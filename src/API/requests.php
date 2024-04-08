@@ -30,7 +30,7 @@ $router->GET('/api/search-postal', ["postal"], function($postal){
 $router->GET('/api/search', ["type", "postal"], function($type, $postal){
     global $pdo;
     searchDoctorByLocation($pdo, $postal, $type);
-})
+});
 
 $router->GET('/api/rdv', ["id"], function($id){
     global $pdo;
@@ -99,9 +99,9 @@ $router->DELETE('/api/cancel-rdv', ["id"], function($id){
     CancelRDV($pdo, $id);
 });
 
-$router->POST('/api/create-rdv', ["id", "date", "time", "lieu"], function($id, $date, $time, $lieu){
+$router->POST('/api/create-rdv', ["medID", "date", "time", "lieu"], function($medID, $date, $time, $lieu){
     global $pdo;
-    createRDV($pdo, $id, $date, $time, $lieu);
+    CreateRDV($pdo, $medID, $date, $time, $lieu);
 });
 
 $router->run();

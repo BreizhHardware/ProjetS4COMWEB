@@ -373,6 +373,8 @@ function ButtonShowRdvPraticient() {
     });
 }
 
+
+
 //End Call
 
 ButtonShowRdvPraticient();

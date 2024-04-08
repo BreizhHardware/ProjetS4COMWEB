@@ -99,7 +99,7 @@ function getLieuID($pdo, $adress, $postal, $city){
 }
 
 function getAllLieux($pdo){
-    $statement = $pdo->prepare("SELECT l_adress, l_city, l_postal FROM lieu");
+    $statement = $pdo->prepare("SELECT l_adress, l_city, l_postal FROM lieu ORDER BY l_postal ASC");
     $statement->execute();
     $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 
