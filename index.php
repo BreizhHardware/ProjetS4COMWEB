@@ -43,6 +43,7 @@
             <div id="searchbar"></div>
         </div>
         <div id="content">
+            <div class="d-flex justify-content-center align-items-center" id="Alert"></div>
             <div style="background-color: red; height: 50vh;">
                 <img src="src/img/img_index.png" alt="img_index" id="img_index">
                 <div id="rdv">

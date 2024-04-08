@@ -29,3 +29,12 @@ GET http://serveur-projet-s4.felix/src/API/requests.php/api/praticien?id=1
 Accept: application/json
 
 ###
+
+# PUT /api/rdv with body in x-www-form-urlencoded
+PUT http://serveur-projet-s4.felix/src/API/requests.php/api/rdv
+Content-Type: application/x-www-form-urlencoded
+rdv-id=64553&patient-id=1
+
+ACCEPT: application/json
+
+###
