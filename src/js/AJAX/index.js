@@ -333,6 +333,7 @@ function DisplayRDVPraticient(rdv){
     }
     else {
         for (let i = 0; i < count; i++){
+            date = Date(rdv[i].rdv_date).toDateString();
             if (rdv[i].p_mail !== "null")
                 $('#content').append('' +
                     '<div class="card rounded-4 mx-2 pointer">' +
@@ -366,7 +367,7 @@ function DisplayRDVPraticient(rdv){
 
 function ButtonShowRdvPraticient() {
     try {
-        document.getElementById("CalendarPraticient").addEventListener("click", function () {
+        document.getElementById("PraticientCalendar").addEventListener("click", function () {
             ajaxRequest('GET', "src/API/requests.php/api/rdv-praticient?id=" + 1, function (data) {
                 DisplayRDVPraticient(data);
             });
@@ -375,6 +376,32 @@ function ButtonShowRdvPraticient() {
     catch (e) {
         //Do nothing
         //console.error(e);
+    }
+}
+
+function DisplayRDVPatient(rdv){
+    $rdvPatient = rdv[0];
+    $lieux = rdv[1];
+
+    let count = $rdvPatient.length;
+    $('#content').empty();
+    $('#content').html('<div class="h-100"> <div class="row"> <div class="col-3 border-end border-dark border-3 h-100 mt-2 text-center d-flex flex-column justify-content-center"> <div class="d-flex flex-column"> <div class="border-bottom pb-3 border-dark border-3 align-self-center"> <h5 class="text-center">Vos rendez-vous à venir</h5>');
+    if(count === 0){
+        $('#content').append('<h1>Bienvenue sur Doct\'ISEN, veuillez prendre un rendez-vous en allant à l\'acceuil et en recherchant un praticient!</h1>');
+    }
+    else {
+        for (let i = 0; i < count; i++){
+            if($rdvPatient !== "null")
+                $('#content').append('' +
+                    '<div class="card rounded-4 mx-2 pointer">' +
+                    '<div class="card-header bg-danger">' +
+                    '<div class="d-flex flex-row justify-content-between text-white">' +
+                    '<p>' + $rdvPatient[i].rdv_date + '</p>' +
+                    '<p>' + $rdvPatient[i].rdv_time + '</p>' +
+                    '</div>' + '</div>' +
+                    '<div class="card-body">' +
+                    '<h5 class="card-title
+        }
     }
 }
 
