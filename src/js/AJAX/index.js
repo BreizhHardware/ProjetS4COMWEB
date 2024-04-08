@@ -279,9 +279,15 @@ function performSearch(event) {
 }
 
 function attachSearchEventListener() {
-    document.getElementById("recherche").addEventListener("click", function (event) {
-        performSearch(event);
-    });
+    try{
+        document.getElementById("recherche").addEventListener("click", function (event) {
+            performSearch(event);
+        });
+    }
+    catch (e) {
+        //Do nothing
+        //console.error(e);
+    }
 }
 
 function attachRDVEventListener() {
