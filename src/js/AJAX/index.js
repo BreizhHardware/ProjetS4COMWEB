@@ -189,7 +189,6 @@ function displayCalendar(data) {
 
 function displayAlert(text) {
     let alert = document.getElementById("Alert");
-    console.log(text);
     alert.innerHTML = "";
     alert.innerHTML = `
     <div class="alert alert-success" role="alert">
@@ -366,11 +365,17 @@ function DisplayRDVPraticient(rdv){
 }
 
 function ButtonShowRdvPraticient() {
-    document.getElementById("CalendarPraticient").addEventListener("click", function () {
-        ajaxRequest('GET', "src/API/requests.php/api/rdv-praticient?id=" + id, function (data) {
-            DisplayRDVPraticient(data);
+    try {
+        document.getElementById("CalendarPraticient").addEventListener("click", function () {
+            ajaxRequest('GET', "src/API/requests.php/api/rdv-praticient?id=" + 1, function (data) {
+                DisplayRDVPraticient(data);
+            });
         });
-    });
+    }
+    catch (e) {
+        //Do nothing
+        //console.error(e);
+    }
 }
 
 
