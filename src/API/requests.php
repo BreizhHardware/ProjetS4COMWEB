@@ -5,6 +5,7 @@ require_once '../php/constants.php';
 require_once '../php/db/dbconnect.php';
 require_once '../php/db/Search.php';
 require_once '../php/db/Calendrier.php';
+require_once 'test/database.php';
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
 $pdo = dbConnect();
@@ -66,6 +67,33 @@ $router->PUT('/api/requests', ["test"], function($test){
 
 $router->DELETE('/api/requests', ["test"], function($test){
     echo json_encode($test);
+});
+
+$router->GET('/api/rdv-praticient', ["id"], function($id){
+    global $pdo;
+    dbRequestRdvPraticien($pdo, $id);
+    getAllLieux($pdo);
+});
+
+$router->GET('/api/rdv-patient', ["id"], function($id){
+    global $pdo;
+    dbRequestRdvPatient($pdo, $id);
+    getPastRdvByPatient($pdo, $id);
+});
+
+$router->DELETE('/api/delete-empty', ["id"], function($id){
+    global $pdo;
+    DeleteEmptyRdv($pdo, $id);
+});
+
+$router->DELETE('/api/cancel-rdv', ["id"], function($id){
+    global $pdo;
+    CancelRDV($pdo, $id);
+});
+
+$router->POST('/api/create-rdv', ["id", "date", "time", "lieu"], function($id, $date, $time, $lieu){
+    global $pdo;
+    createRDV($pdo, $id, $date, $time, $lieu);
 });
 
 $router->run();
