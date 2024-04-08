@@ -58,6 +58,25 @@ function displaySearchTopBar(){
     attachSearchEventListener();
 }
 
+function removeSearchTopBar(){
+    let topbar = document.getElementById("topbar");
+    topbar.innerHTML = "";
+    topbar.innerHTML = `
+    <div id="topInfo">
+                <a href="index.php">
+                    <p id="DoctISEN" class="top-0 position-fixed">
+                        Doct'ISEN
+                    </p>
+                </a>
+                <div class="d-flex position-fixed end-0 flex-row align-items-center gap-3 mt-2 top-0">
+                    <?php
+                        loginUI($pdo);
+                    ?>
+                </div>
+            </div>
+            <div id="searchbar"></div>`;
+}
+
 function displayRDVForDate(data) {
     let container = document.getElementById("rdv-list");
     container.innerHTML = "";
@@ -88,6 +107,7 @@ function displayRDVForDate(data) {
         let resultText = document.createElement("h1");
         resultText.textContent = count + " rendez-vous";
         container.insertBefore(resultText, container.firstChild);
+        attachPrendreRDVEventListener();
     }
 }
 
@@ -136,7 +156,6 @@ function displayCalendar(data) {
                 <div class="card-body">
                     <h5 class="card-title">${data[0].m_surname} ${data[0].m_name}</h5>
                     <h6 class="card-subtitle mb-2 text-body-secondary">${data[0].m_specialty}</h6>
-                    <p class="card-text">Code Postal: ${data[0].m_postal}</p>
                 </div>
             </div>
         </div>`;
@@ -168,6 +187,72 @@ function displayCalendar(data) {
     });
 }
 
+function displayAlert(text) {
+    let alert = document.getElementById("Alert");
+    console.log(text);
+    alert.innerHTML = "";
+    alert.innerHTML = `
+    <div class="alert alert-success" role="alert">
+    ${text}
+    </div>`;
+    setTimeout(clearAlert, 5000);
+}
+
+function clearAlert() {
+    let alert = document.getElementById("Alert");
+    alert.innerHTML = "";
+}
+
+function displayHome() {
+    removeSearchTopBar();
+    let container = document.getElementById("content");
+    container.innerHTML = "";
+    container.innerHTML = `
+    <div style="background-color: red; height: 50vh;">
+                <div class="d-flex justify-content-center align-items-center" id="Alert"></div>
+                <img src="src/img/img_index.png" alt="img_index" id="img_index">
+                <div id="rdv">
+                    <p class="text-white fw-bold fs-3">Trouvez un rendez vous avec un medecin</p>
+                    <form action="" class="input-group" method="post">
+                        <input type="text" aria-label="First name" class="form-control" id="nom" name="nom" placeholder="Nom, spécialité">
+                        <input type="text" aria-label="Last name" class="form-control" id="postal" name="postal" placeholder="Où ?">
+                        <button class="btn btn-success" type="submit" id="recherche">Rechercher</button>
+                    </form>
+                </div>
+                <div class="d-flex justify-content-center gap-5 w-100" id="cardPos">
+                    <div class="card" style="width: 18rem;">
+                        <div class="card-body">
+                            <h5 class="card-title">Information</h5>
+                            <h6 class="card-subtitle mb-2 text-body-secondary">Ligue contre le cancer</h6>
+                            <p class="card-text">Mois sans tabac: c’est le moment d’arrêter !</p>
+                        </div>
+                    </div>
+                    <div class="card" style="width: 18rem;">
+                        <div class="card-body">
+                            <h5 class="card-title">Information</h5>
+                            <h6 class="card-subtitle mb-2 text-body-secondary">Pharmacie Sanchez</h6>
+                            <p class="card-text">Le rôle du phramacien évolue: Venez nous voir.</p>
+                        </div>
+                    </div>
+                    <div class="card" style="width: 18rem;">
+                        <div class="card-body">
+                            <h5 class="card-title">Information</h5>
+                            <h6 class="card-subtitle mb-2 text-body-secondary">Doct’ISEN</h6>
+                            <p class="card-text">Un empechement: Prevenez votre soignant.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer class="fixed-bottom m-2 mx-4">
+                <p>Recherche de praticiens</p>
+                <p>Doct’ISEN, 33 QUATER Av. du Champ de Manœuvre, 44470 Carquefou</p>
+                <p class="text-secondary">Conditions générales d'utilisation • Conditions d'utilisation du site Doct'ISEN • Politique relative à la protection des données personnelles • Politique en matière de cookies • Gestion des cookies et consentement • Règles de référencement • Mentions légales</p>
+                <p class="text-secondary">Annuaire des médecins du CNOM • Annuaire des chirurgiens-dentistes de l'ONCD • Ordre National des Médecins • Ordre National des Chirurgiens-Dentistes</p>
+            </footer>`;
+    attachSearchEventListener();
+    displayAlert("Rendez-vous pris avec succès");
+}
+
 function performSearch(event) {
     event.preventDefault();
     let type = document.getElementById("nom").value;
@@ -196,9 +281,15 @@ function performSearch(event) {
 }
 
 function attachSearchEventListener() {
-    document.getElementById("recherche").addEventListener("click", function (event) {
-        performSearch(event);
-    });
+    try{
+        document.getElementById("recherche").addEventListener("click", function (event) {
+            performSearch(event);
+        });
+    }
+    catch (e) {
+        //Do nothing
+        //console.error(e);
+    }
 }
 
 function attachRDVEventListener() {
@@ -211,6 +302,23 @@ function attachRDVEventListener() {
             ajaxRequest('GET', "src/API/requests.php/api/rdv-date?date=" + date + "&id=" + id, function (data) {
                 displayCalendar(data);
             });
+        });
+    });
+}
+
+function attachPrendreRDVEventListener() {
+    let buttons = document.querySelectorAll("button[id^='rdv-id-']");
+    buttons.forEach(function (button) {
+        button.addEventListener("click", function (event) {
+            let RDVid = event.target.id.split("-")[2];
+            data = "rdv_id=" + RDVid + "&patient_id=" + 1;
+            ajaxRequest('PUT', "src/API/requests.php/api/rdv", function (returnData){
+                if (returnData.success) {
+                    displayHome();
+                } else {
+                    alert("Erreur lors de la prise de rendez-vous");
+                }
+            }, data);
         });
     });
 }
@@ -265,11 +373,7 @@ function ButtonShowRdvPraticient() {
     });
 }
 
-
-
-
-
 //End Call
 
-attachSearchEventListener();
 ButtonShowRdvPraticient();
+attachSearchEventListener();

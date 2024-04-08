@@ -52,6 +52,11 @@ $router->GET('/api/praticien', ["id"], function($id){
     getPraticienDetails($pdo, $id);
 });
 
+$router->PUT('/api/rdv', ["rdv_id", "patient_id"], function($rdv_id, $patient_id){
+    global $pdo;
+    takeRDV($pdo, $rdv_id, $patient_id);
+});
+
 $router->POST('/api/requests', ["test"], function($test){
     echo json_encode($test);
 });

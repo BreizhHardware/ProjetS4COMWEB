@@ -133,3 +133,9 @@ a{
 a:hover{
     text-decoration: underline;
 }
+
+#Alert{
+    position: fixed;
+    top: 7%;
+    width: 100%;
+}
