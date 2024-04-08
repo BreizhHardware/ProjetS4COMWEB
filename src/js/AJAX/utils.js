@@ -14,7 +14,7 @@ function ajaxRequest(type, url, callback, data = null){
                 callback(JSON.parse(xhr.responseText));
                 break;
             case 404:
-                alert("404");
+                alert("404 Aucun résultat trouvé");
                 break;
             case 403:
                 alert("403");

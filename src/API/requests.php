@@ -4,6 +4,7 @@ require_once 'src/router.php';
 require_once '../php/constants.php';
 require_once '../php/db/dbconnect.php';
 require_once '../php/db/Search.php';
+require_once '../php/db/Calendrier.php';
 require_once 'test/database.php';
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
@@ -16,21 +17,40 @@ $router->GET('/api/requests', ["test"], function($test){
     echo json_encode($test);
 });
 
-$router->GET('/api/search', ["type"], function($type){
+$router->GET('/api/search-type', ["type"], function($type){
     global $pdo;
     searchDoctor($pdo, $type);
 });
 
-$router->GET('/api/search', ["type", "location"], function($type, $location){
+$router->GET('/api/search-postal', ["postal"], function($postal){
     global $pdo;
-    searchDoctorByLocation($pdo, $location, $type);
+    searchDoctorByLocation($pdo, $postal);
 });
 
-$router->GET('/api/search', ["location"], function($location){
+$router->GET('/api/search', ["type", "postal"], function($type, $postal){
     global $pdo;
-    searchDoctorByLocation($pdo, $location);
+    searchDoctorByLocation($pdo, $postal, $type);
 });
 
+$router->GET('/api/rdv', ["id"], function($id){
+    global $pdo;
+    getNumberOfRDVByMedecin($pdo, $id);
+});
+
+$router->GET('/api/rdv-available', ["id"], function($id){
+    global $pdo;
+    selectRDVTimeByID($pdo, $id);
+});
+
+$router->GET('/api/rdv-date', ["date", "id"], function($date, $id){
+    global $pdo;
+    selectRDVForDate($pdo, $date, $id);
+});
+
+$router->GET('/api/praticien', ["id"], function($id){
+    global $pdo;
+    getPraticienDetails($pdo, $id);
+});
 
 $router->POST('/api/requests', ["test"], function($test){
     echo json_encode($test);
