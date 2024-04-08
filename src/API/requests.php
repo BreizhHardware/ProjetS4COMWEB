@@ -30,7 +30,7 @@ $router->GET('/api/search-postal', ["postal"], function($postal){
 $router->GET('/api/search', ["type", "postal"], function($type, $postal){
     global $pdo;
     searchDoctorByLocation($pdo, $postal, $type);
-})
+});
 
 $router->GET('/api/rdv', ["id"], function($id){
     global $pdo;
