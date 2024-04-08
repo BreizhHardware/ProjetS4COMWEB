@@ -28,28 +28,32 @@
         $pdo = dbConnect();
  ?>
         <div id="topbar">
-            <a href="index.php">
-                <p id="DoctISEN" class="top-0">
-                    Doct'ISEN
-                </p>
-            </a>
-            <div class="d-flex position-fixed end-0 flex-row align-items-center gap-3 mt-2 top-0">
-                <?php
-                    loginUI($pdo);
-                ?>
+            <div id="topInfo">
+                <a href="index.php">
+                    <p id="DoctISEN" class="top-0 position-fixed">
+                        Doct'ISEN
+                    </p>
+                </a>
+                <div class="d-flex position-fixed end-0 flex-row align-items-center gap-3 mt-2 top-0">
+                    <?php
+                        loginUI($pdo);
+                    ?>
+                </div>
             </div>
+            <div id="searchbar"></div>
         </div>
         <div id="content">
+            <div class="d-flex justify-content-center align-items-center" id="Alert"></div>
             <div style="background-color: red; height: 50vh;">
+                <img src="src/img/img_index.png" alt="img_index" id="img_index">
                 <div id="rdv">
                     <p class="text-white fw-bold fs-3">Trouvez un rendez vous avec un medecin</p>
-                    <form action="search.php" class="input-group" method="post">
+                    <form action="" class="input-group" method="post">
                         <input type="text" aria-label="First name" class="form-control" id="nom" name="nom" placeholder="Nom, spécialité">
                         <input type="text" aria-label="Last name" class="form-control" id="postal" name="postal" placeholder="Où ?">
-                        <button class="btn btn-success" type="submit" id="button-addon2">Rechercher</button>
+                        <button class="btn btn-success" type="submit" id="recherche">Rechercher</button>
                     </form>
                 </div>
-                <img src="src/img/img_index.png" alt="img_index" id="img_index">
                 <div class="d-flex justify-content-center gap-5 w-100" id="cardPos">
                     <div class="card" style="width: 18rem;">
                         <div class="card-body">

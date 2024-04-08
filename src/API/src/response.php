@@ -38,6 +38,15 @@ class Response
         echo json_encode($data);
     }
 
+    public static function HTTP403($data): void
+    {
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-control: no-store, no-cache, must-revalidate');
+        header('Pragma: no-cache');
+        http_response_code(403);
+        echo json_encode($data);
+    }
+
     static function HTTP404($data): void
     {
         header('Content-Type: application/json; charset=utf-8');
