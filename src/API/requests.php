@@ -4,6 +4,7 @@ require_once 'src/router.php';
 require_once '../php/constants.php';
 require_once '../php/db/dbconnect.php';
 require_once '../php/db/Search.php';
+require_once '../php/db/Login.php';
 require_once '../php/db/Calendrier.php';
 require_once 'test/database.php';
 ini_set('display_errors', 1);
@@ -21,7 +22,6 @@ $router->GET('/api/search-type', ["type"], function($type){
     global $pdo;
     searchDoctor($pdo, $type);
 });
-
 $router->GET('/api/search-postal', ["postal"], function($postal){
     global $pdo;
     searchDoctorByLocation($pdo, $postal);
@@ -30,7 +30,7 @@ $router->GET('/api/search-postal', ["postal"], function($postal){
 $router->GET('/api/search', ["type", "postal"], function($type, $postal){
     global $pdo;
     searchDoctorByLocation($pdo, $postal, $type);
-});
+})
 
 $router->GET('/api/rdv', ["id"], function($id){
     global $pdo;
@@ -56,11 +56,19 @@ $router->PUT('/api/rdv', ["rdv_id", "patient_id"], function($rdv_id, $patient_id
     global $pdo;
     takeRDV($pdo, $rdv_id, $patient_id);
 });
-
 $router->POST('/api/requests', ["test"], function($test){
     echo json_encode($test);
 });
 
+$router->POST('/api/login/patient', ["mail", "password"], function($mail, $password){
+    global $pdo;
+    loginPatient::Login($pdo, $mail, $password);
+});
+
+$router->POST('/api/login/medecin', ["mail", "password"], function($mail, $password){
+    global $pdo;
+    loginMedecin::Login($pdo, $mail, $password);
+});
 $router->PUT('/api/requests', ["test"], function($test){
     echo json_encode($test);
 });
