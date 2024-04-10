@@ -249,6 +249,7 @@ function displayHome() {
                 <p class="text-secondary">Annuaire des médecins du CNOM • Annuaire des chirurgiens-dentistes de l'ONCD • Ordre National des Médecins • Ordre National des Chirurgiens-Dentistes</p>
             </footer>`;
     attachSearchEventListener();
+    attachLoginUserDisplayEventListener();
     displayAlert("Rendez-vous pris avec succès");
 }
 
@@ -277,6 +278,158 @@ function performSearch(event) {
             displaySearchTopBar();
         });
     }
+}
+
+function displayLoginUser() {
+    let container = document.getElementById("content");
+    container.innerHTML = "";
+    container.classList.add("d-flex", "flex-column", "justify-content-center", "text-center", "w-100", "login-ui");
+    container.innerHTML = `
+    <div class="h-100 d-flex flex-column gap-0 justify-content-center text-center w-50 mx-6">
+        <div class="p-3 m-0 border-0 bd-example m-0 border-0" id="login-part">
+             <div class="text-center align-content-center">
+                <h5 class="text-center fw-bold">J'ai déjà un compte Doct'ISEN</h5>
+                <form class="px-4 py-3">
+                    <div class="mb-3">
+                        <label for="user-login-mail" class="form-label">Adresse mail</label>
+                         <input type="email" class="form-control" id="user-login-mail" placeholder="email@example.com" name="mail">
+                    </div>
+                    <div class="mb-3">
+                        <label for="user-login-password" class="form-label">Mot de passe</label>
+                        <input type="password" class="form-control" id="user-login-password" name="password">
+                    </div>
+                    <div class="text-center justify-content-center">
+                        <button type="submit" class="btn btn-danger logButton" id="user-login-button">Se connecter</button>
+                    </div>
+                </form>
+                <div class="text-center justify-content-center">
+                     <a class="text-center justify-content-center" id="forgot-password-user">
+                         <p class="text-center justify-content-center">Mot de passe oublié ?</p>
+                     </a>
+                </div>
+             </div> 
+        </div>
+        <div class="p-3 m-0 border-0 bd-example m-0 border-0 text-center justify-content-center mt-5" id="signup-part">
+            <div class="text-center align-content-center">
+                <h5 class="fw-bold">Nouveau sur Doct'ISEN?</h5>
+                <a id="signup-user">
+                    <button class="btn btn-danger logButton">S'inscrire</button>
+                </a>
+            </div>
+        </div>
+    </div>`;
+    document.getElementById("user-login-button").addEventListener("click", function(event) {
+        event.preventDefault();
+        let mail = document.getElementById("user-login-mail").value;
+        let password = document.getElementById("user-login-password").value;
+        let data = "mail=" + mail + "&password=" + password;
+        ajaxRequest('POST', "src/API/requests.php/api/login/patient", function (data) {
+            if (data.success) {
+                sessionStorage.setItem("user_id", data.id);
+                sessionStorage.setItem("user_type", "patient");
+                sessionStorage.setItem("user_mail", mail);
+                sessionStorage.setItem("user_name", data.name);
+                sessionStorage.setItem("user_surname", data.surname);
+                displayHome();
+            } else {
+                alert("Erreur lors de la connexion");
+            }
+        }, data);
+    });
+    document.getElementById("signup-user").addEventListener("click", function(event) {
+        displaySignUpUser();
+    });
+}
+
+function displaySignUpUser() {
+    let container = document.getElementById("content");
+    container.innerHTML = "";
+    container.classList.add("d-flex", "flex-column", "justify-content-center", "text-center", "w-100", "signup-ui");
+    container.classList.remove("login-ui");
+    container.innerHTML = `
+    <div class="h-100 d-flex flex-column gap-0 justify-content-center text-center w-50 mx-6" style="margin-top: -15%;">
+        <div class="p-3 m-0 border-0 bd-example border-0" id="signup-sign-part">
+             <div class="text-center align-content-center">
+                <h5 class="text-center fw-bold">Inscription sur Doct'ISEN</h5>
+                <form class="px-4 py-3">
+                    <div class="mb-3">
+                        <label for="user-signup-name" class="form-label">Nom</label>
+                         <input type="text" class="form-control" id="user-signup-name" placeholder="Nom" name="name">
+                    </div>
+                    <div class="mb-3">
+                        <label for="user-signup-surname" class="form-label">Prénom</label>
+                        <input type="text" class="form-control" id="user-signup-surname" name="surname">
+                    </div>
+                    <div class="mb-3">
+                        <label for="user-signup-mail" class="form-label">Adresse mail</label>
+                        <input type="email" class="form-control" id="user-signup-mail" placeholder="email@example.com" name="mail">
+                    </div>
+                    <div class="mb-3">
+                        <label for="user-signup-mail-confirm" class="form-label">Confirmer adresse mail</label>
+                        <input type="email" class="form-control" id="user-signup-mail-confirm" placeholder="email@example.com" name="mail-confirm">
+                    </div>
+                    <div class="mb-3">
+                        <label for="user-signup-password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="user-signup-password" name="password">
+                    </div>
+                    <div class="mb-3">
+                        <label for="user-signup-password-confirm" class="form-label">Confirmer password</label>
+                        <input type="password" class="form-control" id="user-signup-password-confirm" name="password-confirm">
+                    </div>
+                    <div class="mb-3">
+                        <label for="user-signup-phone" class="form-label">Numéro de téléphone</label>
+                        <input type="tel" class="form-control" id="user-signup-phone" name="phone">
+                    </div>
+                    <div class="text-center justify-content-center">
+                        <button type="submit" class="btn btn-danger logButton" id="user-signup-button">S'inscrire</button>
+                    </div>
+                </form>
+             </div>
+             <div class="p-3 m-0 border-0 bd-example m-0 border-0 text-center justify-content-center mt-5" id="signup-part">
+                <div class="text-center align-content-center">
+                    <h5 class="fw-bold">Déjà inscrit ?</h5>
+                    <a id="login-user">
+                        <button class="btn btn-danger logButton">Se connecter</button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>`;
+    document.getElementById("login-user").addEventListener("click", function(event) {
+        console.log("login-user clicked");
+        displayLoginUser();
+    });
+    document.getElementById("user-signup-button").addEventListener("click", function(event) {
+        event.preventDefault();
+        let name = document.getElementById("user-signup-name").value;
+        let surname = document.getElementById("user-signup-surname").value;
+        let mail = document.getElementById("user-signup-mail").value;
+        let mailConfirm = document.getElementById("user-signup-mail-confirm").value;
+        let password = document.getElementById("user-signup-password").value;
+        let passwordConfirm = document.getElementById("user-signup-password-confirm").value;
+        let phone = document.getElementById("user-signup-phone").value;
+        if (mail !== mailConfirm) {
+            alert("Les adresses mail ne correspondent pas");
+            return;
+        }
+        if (password !== passwordConfirm) {
+            alert("Les mots de passe ne correspondent pas");
+            return;
+        }
+        let data = "name=" + name + "&surname=" + surname + "&mail=" + mail + "&password=" + password + "&phone=" + phone;
+        ajaxRequest('POST', "src/API/requests.php/api/signup/patient", function (data) {
+            if (data.success) {
+                sessionStorage.setItem("user_id", data.id);
+                sessionStorage.setItem("user_type", "patient");
+                sessionStorage.setItem("user_mail", mail);
+                sessionStorage.setItem("user_name", name);
+                sessionStorage.setItem("user_surname", surname);
+                displayHome();
+            } else {
+                alert("Erreur lors de l'inscription");
+            }
+        }, data);
+    });
 }
 
 function attachSearchEventListener() {
@@ -319,6 +472,12 @@ function attachPrendreRDVEventListener() {
                 }
             }, data);
         });
+    });
+}
+
+function attachLoginUserDisplayEventListener() {
+    document.getElementById("login-user").addEventListener("click", function (event) {
+        displayLoginUser();
     });
 }
 
@@ -384,3 +543,4 @@ function ButtonShowRdvPraticient() {
 
 ButtonShowRdvPraticient();
 attachSearchEventListener();
+attachLoginUserDisplayEventListener();
