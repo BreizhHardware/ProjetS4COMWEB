@@ -13,20 +13,6 @@
    <link rel="icon" href="src/img/favicon.png" type="image/x-icon"/>
  </head>
  <body>
- <?php
-        require('src/php/db/dbconnect.php');
-        require('src/php/db/Patient.php');
-        require('src/php/db/Medecin.php');
-        require('src/php/constants.php');
-        require('src/php/components/check.php');
-        require('src/php/components/token.php');
-        require('src/php/components/user-login.php');
-        
-        ini_set('display_errors', 1);
-        error_reporting(E_ALL);
-        session_start();
-        $pdo = dbConnect();
- ?>
         <div id="topbar">
             <div id="topInfo">
                 <a href="index.php">
@@ -38,6 +24,7 @@
                     <?php
                         //loginUI($pdo);
                     ?>
+                    <!--
                     <div class="d-flex flex-row align-items-center gap-3 me-2">
                         <img src="https://1.gravatar.com/avatar/4d43af207280d1d23e2a2905577c7b6167723fec2d33f946cc86f114c1a85b8d?size=64" alt="avatar" id="avatar" style="width: 14.3%; height: auto; border-radius: 50%">
                         <div>
@@ -45,6 +32,8 @@
                         </div>
                         <a class="text-white fw-bold link-underline-opacity-75-hover link-underline link-underline-opacity-0 link-offset-3-hover link-underline-light" id="praticien-calendar">Mon calendrier</a>
                     </div>
+                    -->
+                    <button type="button" class="btn btn-danger" style="top: 0.4375em;" id="login-praticien">Vous êtes praticien ?</button> <button type="button" class="btn btn-danger" style="top: 0.4375em;" id="login-user">Se connecter</button><p>   </p>
                 </div>
             </div>
             <div id="searchbar"></div>
