@@ -283,7 +283,7 @@ function performSearch(event) {
 function displayLoginUser() {
     let container = document.getElementById("content");
     container.innerHTML = "";
-    container.classList.add("d-flex", "flex-column", "justify-content-center", "text-center", "w-100", "login-ui");
+    container.className = 'd-flex flex-column justify-content-center text-center w-100 login-ui';
     container.innerHTML = `
     <div class="h-100 d-flex flex-column gap-0 justify-content-center text-center w-50 mx-6">
         <div class="p-3 m-0 border-0 bd-example m-0 border-0" id="login-part">
@@ -302,12 +302,6 @@ function displayLoginUser() {
                         <button type="submit" class="btn btn-danger logButton" id="user-login-button">Se connecter</button>
                     </div>
                 </form>
-                <div class="text-center justify-content-center">
-                     <a class="text-center justify-content-center" id="forgot-password-user">
-                         <p class="text-center justify-content-center">Mot de passe oublié ?</p>
-                     </a>
-                </div>
-             </div> 
         </div>
         <div class="p-3 m-0 border-0 bd-example m-0 border-0 text-center justify-content-center mt-5" id="signup-part">
             <div class="text-center align-content-center">
@@ -344,8 +338,7 @@ function displayLoginUser() {
 function displaySignUpUser() {
     let container = document.getElementById("content");
     container.innerHTML = "";
-    container.classList.add("d-flex", "flex-column", "justify-content-center", "text-center", "w-100", "signup-ui");
-    container.classList.remove("login-ui");
+    container.className = 'd-flex flex-column justify-content-center text-center w-100 signup-ui';
     container.innerHTML = `
     <div class="h-100 d-flex flex-column gap-0 justify-content-center text-center w-50 mx-6" style="margin-top: -15%;">
         <div class="p-3 m-0 border-0 bd-example border-0" id="signup-sign-part">
@@ -358,7 +351,7 @@ function displaySignUpUser() {
                     </div>
                     <div class="mb-3">
                         <label for="user-signup-surname" class="form-label">Prénom</label>
-                        <input type="text" class="form-control" id="user-signup-surname" name="surname">
+                        <input type="text" class="form-control" id="user-signup-surname" placeholder="Prénom" name="surname">
                     </div>
                     <div class="mb-3">
                         <label for="user-signup-mail" class="form-label">Adresse mail</label>
@@ -369,16 +362,16 @@ function displaySignUpUser() {
                         <input type="email" class="form-control" id="user-signup-mail-confirm" placeholder="email@example.com" name="mail-confirm">
                     </div>
                     <div class="mb-3">
-                        <label for="user-signup-password" class="form-label">Password</label>
-                        <input type="password" class="form-control" id="user-signup-password" name="password">
+                        <label for="user-signup-password" class="form-label">Mot de passe</label>
+                        <input type="password" class="form-control" id="user-signup-password" placeholder="********" name="password">
                     </div>
                     <div class="mb-3">
-                        <label for="user-signup-password-confirm" class="form-label">Confirmer password</label>
-                        <input type="password" class="form-control" id="user-signup-password-confirm" name="password-confirm">
+                        <label for="user-signup-password-confirm" class="form-label">Confirmer mot de passe</label>
+                        <input type="password" class="form-control" id="user-signup-password-confirm" placeholder="********" name="password-confirm">
                     </div>
                     <div class="mb-3">
                         <label for="user-signup-phone" class="form-label">Numéro de téléphone</label>
-                        <input type="tel" class="form-control" id="user-signup-phone" name="phone">
+                        <input type="tel" class="form-control" id="user-signup-phone" placeholder="06********" name="phone">
                     </div>
                     <div class="text-center justify-content-center">
                         <button type="submit" class="btn btn-danger logButton" id="user-signup-button">S'inscrire</button>
@@ -388,15 +381,14 @@ function displaySignUpUser() {
              <div class="p-3 m-0 border-0 bd-example m-0 border-0 text-center justify-content-center mt-5" id="signup-part">
                 <div class="text-center align-content-center">
                     <h5 class="fw-bold">Déjà inscrit ?</h5>
-                    <a id="login-user">
+                    <a id="login-user2">
                         <button class="btn btn-danger logButton">Se connecter</button>
                     </a>
                 </div>
             </div>
         </div>
     </div>`;
-    document.getElementById("login-user").addEventListener("click", function(event) {
-        console.log("login-user clicked");
+    document.getElementById("login-user2").addEventListener("click", function(event) {
         displayLoginUser();
     });
     document.getElementById("user-signup-button").addEventListener("click", function(event) {

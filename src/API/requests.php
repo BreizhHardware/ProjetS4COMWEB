@@ -104,9 +104,4 @@ $router->POST('/api/create-rdv', ["medID", "date", "time", "lieu"], function($me
     CreateRDV($pdo, $medID, $date, $time, $lieu);
 });
 
-$router->POST('/api/login/patient', ["mail", "password"], function($mail, $password){
-    global $pdo;
-    loginPatient::Login($pdo, $mail, $password);
-});
-
 $router->run();
