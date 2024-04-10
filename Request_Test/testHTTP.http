@@ -52,3 +52,11 @@ test = "coucou"
 
 ###
 
+POST http://serveur-projet-s4.felix/src/API/requests.php/api/login/patient
+Content-Type: application/x-www-form-urlencoded
+
+mail = "nicolasgrenier@example.com" &
+password = "a"
+
+###
+
