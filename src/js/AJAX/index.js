@@ -296,7 +296,7 @@ function displayLoginUser() {
                     </div>
                     <div class="mb-3">
                         <label for="user-login-password" class="form-label">Mot de passe</label>
-                        <input type="password" class="form-control" id="user-login-password" name="password">
+                        <input type="password" class="form-control" id="user-login-password" placeholder="********" name="password">
                     </div>
                     <div class="text-center justify-content-center">
                         <button type="submit" class="btn btn-danger logButton" id="user-login-button">Se connecter</button>
@@ -332,6 +332,127 @@ function displayLoginUser() {
     });
     document.getElementById("signup-user").addEventListener("click", function(event) {
         displaySignUpUser();
+    });
+}
+
+function displayLoginPraticien() {
+    let container = document.getElementById("content");
+    container.innerHTML = "";
+    container.className = 'd-flex flex-column justify-content-center text-center w-100 login-ui';
+    container.innerHTML = `
+    <div class="h-100 d-flex flex-column gap-0 justify-content-center text-center w-50 mx-6">
+        <div class="p-3 m-0 border-0 bd-example m-0 border-0" id="login-part">
+             <div class="text-center align-content-center">
+                <h5 class="text-center fw-bold">J'ai déjà un compte praticien Doct'ISEN</h5>
+                <form class="px-4 py-3">
+                    <div class="mb-3">
+                        <label for="praticien-login-mail" class="form-label">Adresse mail</label>
+                         <input type="email" class="form-control" id="praticien-login-mail" placeholder="email@example.com" name="mail">
+                    </div>
+                    <div class="mb-3">
+                        <label for="praticien-login-password" class="form-label">Mot de passe</label>
+                        <input type="password" class="form-control" id="praticien-login-password" placeholder="********" name="password">
+                    </div>
+                    <div class="text-center justify-content-center">
+                        <button type="submit" class="btn btn-danger logButton" id="praticien-login-button">Se connecter</button>
+                    </div>
+                </form>
+        </div>
+        <div class="p-3 m-0 border-0 bd-example m-0 border-0 text-center justify-content-center mt-5" id="signup-part">
+            <div class="text-center align-content-center">
+                <h5 class="fw-bold">Nouveau praticien sur Doct'ISEN?</h5>
+                <a id="signup-praticien">
+                    <button class="btn btn-danger logButton">S'inscrire</button>
+                </a>
+            </div>
+        </div>
+    </div>`;
+    document.getElementById("praticien-login-button").addEventListener("click", function(event) {
+        event.preventDefault();
+        let mail = document.getElementById("praticien-login-mail").value;
+        let password = document.getElementById("praticien-login-password").value;
+        let data = "mail=" + mail + "&password=" + password;
+        ajaxRequest('POST', "src/API/requests.php/api/login/praticien", function (data) {
+            if (data.success) {
+                sessionStorage.setItem("user_id", data.id);
+                sessionStorage.setItem("user_type", "praticien");
+                sessionStorage.setItem("user_mail", mail);
+                sessionStorage.setItem("user_name", data.name);
+                sessionStorage.setItem("user_surname", data.surname);
+                displayHome();
+            } else {
+                alert("Erreur lors de la connexion");
+            }
+        }, data);
+    });
+    document.getElementById("signup-praticien").addEventListener("click", function(event) {
+        displaySignUpPraticien();
+    });
+}
+
+function displaySignUpPraticien() {
+    let container = document.getElementById("content");
+    container.innerHTML = "";
+    container.className = 'd-flex flex-column justify-content-center text-center w-100 signup-ui-praticien';
+    container.innerHTML = `
+    <div class="h-100 d-flex flex-column gap-0 justify-content-center text-center w-50 mx-6" style="margin-top: -15%;">
+        <div class="p-3 m-0 border-0 bd-example border-0" id="signup-sign-part">
+             <div class="text-center align-content-center">
+                <h5 class="text-center fw-bold">Inscription praticien sur Doct'ISEN</h5>
+                <form class="px-4 py-3">
+                    <div class="mb-3">
+                        <label for="praticien-signup-name" class="form-label">Nom</label>
+                         <input type="text" class="form-control" id="praticien-signup-name" placeholder="Nom" name="name">
+                    </div>
+                    <div class="mb-3">
+                        <label for="praticien-signup-surname" class="form-label">Prénom</label>
+                        <input type="text" class="form-control" id="praticien-signup-surname" placeholder="Prénom" name="surname">
+                    </div>
+                    <div class="mb-3">
+                        <label for="praticien-signup-mail" class="form-label">Adresse mail</label>
+                        <input type="email" class="form-control" id="praticien-signup-mail" placeholder="example@example.com" name="mail">
+                    </div>
+                    <div class="mb-3">
+                        <label for="praticien-signup-mail-confirm" class="form-label">Confirmer adresse mail</label>
+                        <input type="email" class="form-control" id="praticien-signup-mail-confirm" placeholder="example@example.com" name="mail-confirm">
+                    </div>
+                    <div class="mb-3">
+                        <label for="praticien-signup-password" class="form-label">Mot de passe</label>
+                        <input type="password" class="form-control" id="praticien-signup-password" placeholder="********" name="password">
+                    </div>
+                    <div class="mb-3">
+                        <label for="praticien-signup-password-confirm" class="form-label">Confirmer mot de passe</label>
+                        <input type="password" class="form-control" id="praticien-signup-password-confirm" placeholder="********" name="password-confirm">
+                    </div>
+                    <div class="mb-3">
+                        <label for="praticien-signup-phone" class="form-label">Numéro de téléphone</label>
+                        <input type="tel" class="form-control" id="praticien-signup-phone" placeholder="06********" name="phone">
+                    </div>
+                    <div class="mb-3">
+                        <label for="praticien-signup-specialty" class="form-label">Spécialité</label>
+                        <input type="text" class="form-control" id="praticien-signup-specialty" placeholder="Spécialité" name="specialty">
+                    </div>
+                    <div class="mb-3">
+                        <label for="praticien-signup-postal" class="form-label">Code postal</label>
+                        <input type="text" class="form-control" id="praticien-signup-postal" placeholder="Code postal" name="postal">
+                    </div>
+                    <div class="text-center justify-content-center">
+                        <button type="submit" class="btn btn-danger logButton" id="praticien-signup-button">S'inscrire</button>
+                    </div>
+                </form>
+                </div>
+                <div class="p-3 m-0 border-0 bd-example m-0 border-0 text-center justify-content-center mt-5" id="signup-part">
+                    <div class="text-center align-content-center">
+                        <h5 class="fw-bold">Déjà inscrit en tant que praticien ?</h5>
+                        <a id="login-praticien2">
+                            <button class="btn btn-danger logButton">Se connecter</button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>`;
+    document.getElementById("login-praticien2").addEventListener("click", function(event) {
+        displayLoginPraticien();
     });
 }
 
@@ -468,10 +589,29 @@ function attachPrendreRDVEventListener() {
 }
 
 function attachLoginUserDisplayEventListener() {
-    document.getElementById("login-user").addEventListener("click", function (event) {
-        displayLoginUser();
-    });
+    try {
+        document.getElementById("login-user").addEventListener("click", function (event) {
+            displayLoginUser();
+        });
+    }
+    catch (e) {
+        //Do nothing
+        //console.error(e);
+    }
 }
+
+function attachLoginPraticienDisplayEventListener() {
+    try {
+        document.getElementById("login-praticien").addEventListener("click", function (event) {
+            displayLoginPraticien();
+        });
+    }
+    catch (e) {
+        //Do nothing
+        //console.error(e);
+    }
+}
+
 
 //Yanis Part
 
@@ -536,3 +676,4 @@ function ButtonShowRdvPraticient() {
 ButtonShowRdvPraticient();
 attachSearchEventListener();
 attachLoginUserDisplayEventListener();
+attachLoginPraticienDisplayEventListener();

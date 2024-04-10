@@ -26,6 +26,11 @@ body{
     background-color: #EEF2F7;
 }
 
+.signup-ui-praticien{
+    height: 125vh;
+    background-color: #EEF2F7;
+}
+
 #signup-sign-part{
     background-color: white;
     height: 75%;
