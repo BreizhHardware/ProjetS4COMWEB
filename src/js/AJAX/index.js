@@ -321,12 +321,7 @@ function displayLoginUser() {
         let data = "mail=" + mail + "&password=" + password;
         ajaxRequest('POST', "src/API/requests.php/api/login/patient", function (data) {
             if (data.message === "Login success") {
-                const token_decoded = TokenDecode(data.token);
-                sessionStorage.setItem("user_type", token_decoded.type);
-                sessionStorage.setItem("user_id", token_decoded.id);
-                sessionStorage.setItem("user_mail", token_decoded.mail);
-                sessionStorage.setItem("user_name", token_decoded.name);
-                sessionStorage.setItem("user_surname", token_decoded.surname);
+                sessionStorage.setItem("token", data.token);
                 displayHome();
             } else {
                 alert("Erreur lors de la connexion");
@@ -377,12 +372,7 @@ function displayLoginPraticien() {
         let data = "mail=" + mail + "&password=" + password;
         ajaxRequest('POST', "src/API/requests.php/api/login/medecin", function (data) {
             if (data.message === "Login success") {
-                const token_decoded = TokenDecode(data.token);
-                sessionStorage.setItem("user_type", token_decoded.type);
-                sessionStorage.setItem("user_id", token_decoded.id);
-                sessionStorage.setItem("user_mail", token_decoded.mail);
-                sessionStorage.setItem("user_name", token_decoded.name);
-                sessionStorage.setItem("user_surname", token_decoded.surname);
+                sessionStorage.setItem("token", data.token)
                 displayHome();
             } else {
                 alert("Erreur lors de la connexion");

@@ -92,6 +92,7 @@ class LoginPatient {
         $result = $query->fetch(PDO::FETCH_ASSOC);
 
         if ($result['count'] == 0) {
+            Response::HTTP404(['message' => 'Mail not found']);
             return false;
         } else {
             return true;
@@ -124,6 +125,7 @@ class LoginMedecin {
         $result = $query->fetch(PDO::FETCH_ASSOC);
 
         if ($result['count'] == 0) {
+            Response::HTTP404(['message' => 'Mail not found']);
             return false;
         } else {
             return true;
