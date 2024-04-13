@@ -33,7 +33,7 @@ body{
 
 #signup-sign-part{
     background-color: white;
-    height: 75%;
+    height: 80%;
     display: flex;
     flex-direction: column;
     gap: 1em;
@@ -157,6 +157,11 @@ margin-left: 6rem !important;
 .mx-6{
     margin-left: 24rem !important;
     margin-right: 24rem !important;
+}
+
+.mx-25{
+    margin-left: 25% !important;
+    margin-right: 25% !important;
 }
 
 .thumbnail{

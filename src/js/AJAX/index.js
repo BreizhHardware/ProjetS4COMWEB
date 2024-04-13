@@ -1,4 +1,6 @@
+import {TokenDecode} from "./lib.js";
 console.log("index.js loaded");
+
 
 //Felix Part
 
@@ -285,7 +287,7 @@ function displayLoginUser() {
     container.innerHTML = "";
     container.className = 'd-flex flex-column justify-content-center text-center w-100 login-ui';
     container.innerHTML = `
-    <div class="h-100 d-flex flex-column gap-0 justify-content-center text-center w-50 mx-6">
+    <div class="h-100 d-flex flex-column gap-0 justify-content-center text-center w-50 mx-25">
         <div class="p-3 m-0 border-0 bd-example m-0 border-0" id="login-part">
              <div class="text-center align-content-center">
                 <h5 class="text-center fw-bold">J'ai déjà un compte Doct'ISEN</h5>
@@ -318,12 +320,13 @@ function displayLoginUser() {
         let password = document.getElementById("user-login-password").value;
         let data = "mail=" + mail + "&password=" + password;
         ajaxRequest('POST', "src/API/requests.php/api/login/patient", function (data) {
-            if (data.success) {
-                sessionStorage.setItem("user_id", data.id);
-                sessionStorage.setItem("user_type", "patient");
-                sessionStorage.setItem("user_mail", mail);
-                sessionStorage.setItem("user_name", data.name);
-                sessionStorage.setItem("user_surname", data.surname);
+            if (data.message === "Login success") {
+                const token_decoded = TokenDecode(data.token);
+                sessionStorage.setItem("user_type", token_decoded.type);
+                sessionStorage.setItem("user_id", token_decoded.id);
+                sessionStorage.setItem("user_mail", token_decoded.mail);
+                sessionStorage.setItem("user_name", token_decoded.name);
+                sessionStorage.setItem("user_surname", token_decoded.surname);
                 displayHome();
             } else {
                 alert("Erreur lors de la connexion");
@@ -340,7 +343,7 @@ function displayLoginPraticien() {
     container.innerHTML = "";
     container.className = 'd-flex flex-column justify-content-center text-center w-100 login-ui';
     container.innerHTML = `
-    <div class="h-100 d-flex flex-column gap-0 justify-content-center text-center w-50 mx-6">
+    <div class="h-100 d-flex flex-column gap-0 justify-content-center text-center w-50 mx-25">
         <div class="p-3 m-0 border-0 bd-example m-0 border-0" id="login-part">
              <div class="text-center align-content-center">
                 <h5 class="text-center fw-bold">J'ai déjà un compte praticien Doct'ISEN</h5>
@@ -372,13 +375,14 @@ function displayLoginPraticien() {
         let mail = document.getElementById("praticien-login-mail").value;
         let password = document.getElementById("praticien-login-password").value;
         let data = "mail=" + mail + "&password=" + password;
-        ajaxRequest('POST', "src/API/requests.php/api/login/praticien", function (data) {
-            if (data.success) {
-                sessionStorage.setItem("user_id", data.id);
-                sessionStorage.setItem("user_type", "praticien");
-                sessionStorage.setItem("user_mail", mail);
-                sessionStorage.setItem("user_name", data.name);
-                sessionStorage.setItem("user_surname", data.surname);
+        ajaxRequest('POST', "src/API/requests.php/api/login/medecin", function (data) {
+            if (data.message === "Login success") {
+                const token_decoded = TokenDecode(data.token);
+                sessionStorage.setItem("user_type", token_decoded.type);
+                sessionStorage.setItem("user_id", token_decoded.id);
+                sessionStorage.setItem("user_mail", token_decoded.mail);
+                sessionStorage.setItem("user_name", token_decoded.name);
+                sessionStorage.setItem("user_surname", token_decoded.surname);
                 displayHome();
             } else {
                 alert("Erreur lors de la connexion");
@@ -395,7 +399,7 @@ function displaySignUpPraticien() {
     container.innerHTML = "";
     container.className = 'd-flex flex-column justify-content-center text-center w-100 signup-ui-praticien';
     container.innerHTML = `
-    <div class="h-100 d-flex flex-column gap-0 justify-content-center text-center w-50 mx-6" style="margin-top: -15%;">
+    <div class="h-100 d-flex flex-column gap-0 justify-content-center text-center w-50 mx-25" style="margin-top: -15%;">
         <div class="p-3 m-0 border-0 bd-example border-0" id="signup-sign-part">
              <div class="text-center align-content-center">
                 <h5 class="text-center fw-bold">Inscription praticien sur Doct'ISEN</h5>
@@ -454,6 +458,34 @@ function displaySignUpPraticien() {
     document.getElementById("login-praticien2").addEventListener("click", function(event) {
         displayLoginPraticien();
     });
+    document.getElementById("praticien-signup-button").addEventListener("click", function(event) {
+        event.preventDefault();
+        let name = document.getElementById("praticien-signup-name").value;
+        let surname = document.getElementById("praticien-signup-surname").value;
+        let mail = document.getElementById("praticien-signup-mail").value;
+        let mailConfirm = document.getElementById("praticien-signup-mail-confirm").value;
+        let password = document.getElementById("praticien-signup-password").value;
+        let passwordConfirm = document.getElementById("praticien-signup-password-confirm").value;
+        let phone = document.getElementById("praticien-signup-phone").value;
+        let specialty = document.getElementById("praticien-signup-specialty").value;
+        let postal = document.getElementById("praticien-signup-postal").value;
+        if (mail !== mailConfirm) {
+            alert("Les adresses mail ne correspondent pas");
+            return;
+        }
+        if (password !== passwordConfirm) {
+            alert("Les mots de passe ne correspondent pas");
+            return;
+        }
+        let data = "name=" + name + "&surname=" + surname + "&mail=" + mail + "&password=" + password + "&specialite=" + specialty + "&phone=" + phone + "&postal=" + postal;
+        ajaxRequest('PUT', "src/API/requests.php/api/signup/medecin", function (data) {
+            if (data.success) {
+                displayLoginPraticien();
+            } else {
+                alert("Erreur lors de l'inscription");
+            }
+        }, data);
+    });
 }
 
 function displaySignUpUser() {
@@ -461,7 +493,7 @@ function displaySignUpUser() {
     container.innerHTML = "";
     container.className = 'd-flex flex-column justify-content-center text-center w-100 signup-ui';
     container.innerHTML = `
-    <div class="h-100 d-flex flex-column gap-0 justify-content-center text-center w-50 mx-6" style="margin-top: -15%;">
+    <div class="h-100 d-flex flex-column gap-0 justify-content-center text-center w-50 mx-25" style="margin-top: -15%;">
         <div class="p-3 m-0 border-0 bd-example border-0" id="signup-sign-part">
              <div class="text-center align-content-center">
                 <h5 class="text-center fw-bold">Inscription sur Doct'ISEN</h5>
@@ -530,14 +562,9 @@ function displaySignUpUser() {
             return;
         }
         let data = "name=" + name + "&surname=" + surname + "&mail=" + mail + "&password=" + password + "&phone=" + phone;
-        ajaxRequest('POST', "src/API/requests.php/api/signup/patient", function (data) {
+        ajaxRequest('PUT', "src/API/requests.php/api/signup/patient", function (data) {
             if (data.success) {
-                sessionStorage.setItem("user_id", data.id);
-                sessionStorage.setItem("user_type", "patient");
-                sessionStorage.setItem("user_mail", mail);
-                sessionStorage.setItem("user_name", name);
-                sessionStorage.setItem("user_surname", surname);
-                displayHome();
+                displayLoginUser();
             } else {
                 alert("Erreur lors de l'inscription");
             }
