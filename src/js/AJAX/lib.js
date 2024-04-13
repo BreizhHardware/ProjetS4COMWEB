@@ -12,3 +12,5 @@ function TokenDecode(token){
 
     };
 }
+
+export {TokenDecode};
