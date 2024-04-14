@@ -55,8 +55,39 @@ test = "coucou"
 POST http://serveur-projet-s4.felix/src/API/requests.php/api/login/patient
 Content-Type: application/x-www-form-urlencoded
 
-mail = "nicolasgrenier@example.com" &
-password = "a"
+mail = nicolasgrenier@example.com &
+password = a
 
 ###
 
+POST http://serveur-projet-s4.felix/src/API/requests.php/api/login/medecin
+Content-Type: application/x-www-form-urlencoded
+
+mail = cberger@example.org &
+password = a
+
+###
+
+PUT http://serveur-projet-s4.felix/src/API/requests.php/api/signup/patient
+Content-Type: application/x-www-form-urlencoded
+
+mail = felix.marquet@isen-ouest.yncrea.fr &
+password = a &
+name = Marquet &
+surname = Félix &
+phone = 0645383602
+
+###
+
+PUT http://serveur-projet-s4.felix/src/API/requests.php/api/signup/medecin
+Content-Type: application/x-www-form-urlencoded
+
+mail = felix.marquet@isen-ouest.yncrea.fr &
+password = a &
+name = Marquet &
+surname = Félix &
+phone = 0645383602 &
+specialite = Test &
+postal = 44470
+
+###
