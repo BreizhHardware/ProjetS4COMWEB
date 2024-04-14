@@ -1,5 +1,5 @@
 console.log("take-rdv.js loaded");
-import {displayHome} from "./login.js";
+import {displayHome} from "./home.js";
 
 function displayRDVForDate(data) {
     let container = document.getElementById("rdv-list");
