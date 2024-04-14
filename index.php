@@ -15,7 +15,7 @@
  <body>
         <div id="topbar">
             <div id="topInfo">
-                <a href="index.php">
+                <a id="home">
                     <p id="DoctISEN" class="top-0 position-fixed">
                         Doct'ISEN
                     </p>
