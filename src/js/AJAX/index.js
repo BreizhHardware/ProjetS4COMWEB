@@ -1,5 +1,6 @@
 import {attachSearchEventListener} from "./search.js";
-import {attachLoginUserDisplayEventListener, attachLoginPraticienDisplayEventListener, disconnect, displayHome, displayHomeTopBar} from "./login.js";
+import {attachLoginUserDisplayEventListener, attachLoginPraticienDisplayEventListener, attachDisconnectEventListener} from "./login.js";
+import {displayHome, displayHomeTopBar} from "./home.js";
 console.log("index.js loaded");
 
 
@@ -20,16 +21,6 @@ function attachReturnHomeEventListener() {
     catch (e) {
         //Do nothing
         //console.error(e);
-    }
-}
-
-function attachDisconnectEventListener() {
-    try {
-        document.getElementById("user-name-disconect").addEventListener("click", function (event) {
-            disconnect();
-        });
-    } catch (e) {
-        //Do nothing
     }
 }
 
