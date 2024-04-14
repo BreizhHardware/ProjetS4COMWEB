@@ -19,6 +19,7 @@ function displayHomeTopBar() {
                         <button type="button" class="btn btn-danger" style="top: 0.4375em;" id="login-praticien">Vous êtes praticien ?</button> <button type="button" class="btn btn-danger" style="top: 0.4375em;" id="login-user">Se connecter</button><p>   </p>
                     </div>
                 </div>
+                <div id="searchbar"></div>
                 `;
         attachLoginUserDisplayEventListener();
         attachLoginPraticienDisplayEventListener();
@@ -42,7 +43,8 @@ function displayHomeTopBar() {
                             </div>
                             <p class="text-white fw-bold link-underline-opacity-75-hover link-underline link-underline-opacity-0 link-offset-3-hover link-underline-light" id="my-rdv">Mes rendez-vous</p>
                         </div>
-            </div>`;
+            </div>
+            <div id="searchbar"></div>`;
             attachDisconnectEventListener();
         }
         else if (user.type === "medecin") {
@@ -60,7 +62,8 @@ function displayHomeTopBar() {
                                 </div>
                                 <p class="text-white fw-bold link-underline-opacity-75-hover link-underline link-underline-opacity-0 link-offset-3-hover link-underline-light" id="my-rdv-medecin">Mes rendez-vous practicien</p>
                             </div>
-                </div>`;
+                </div>
+                <div id="searchbar"></div>`;
             attachDisconnectEventListener();
         }
         else {
