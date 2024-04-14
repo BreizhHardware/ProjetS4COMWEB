@@ -108,7 +108,7 @@ class LoginPatient {
             $result = $query->fetch(PDO::FETCH_ASSOC);
 
             if(password_verify($password,$result['p_password'])){
-                Response::HTTP200(['message' => 'Login success', 'token' => base64_encode("patient:".strval($result['p_id']).":".$result['p_name'].":".$result['p_surname'].":".$result['p_mail'])]);
+                Response::HTTP200(['message' => 'Login success', 'token' => base64_encode(bin2hex("patient:".strval($result['p_id']).":".$result['p_name'].":".$result['p_surname'].":".$result['p_mail']))]);
             } else {
                 Response::HTTP401(['message' => 'Login failed', 'token' => 0]);
             }
@@ -141,7 +141,7 @@ class LoginMedecin {
             $result = $query->fetch(PDO::FETCH_ASSOC);
 
             if(password_verify($password,$result['m_password'])){
-                Response::HTTP200(['message' => 'Login success', 'token' => base64_encode("medecin:".strval($result['m_id']).":".$result['m_name'].":".$result['m_surname'].":".$result['m_mail'])]);
+                Response::HTTP200(['message' => 'Login success', 'token' => base64_encode(bin2hex("medecin:".strval($result['m_id']).":".$result['m_name'].":".$result['m_surname'].":".$result['m_mail']))]);
             } else {
                 Response::HTTP401(['message' => 'Login failed', 'token' => 0]);
             }
