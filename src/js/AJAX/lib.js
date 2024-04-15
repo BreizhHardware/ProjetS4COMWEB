@@ -8,8 +8,8 @@ function TokenDecode(token){
         id: decodedToken[1],
         name: decodedToken[2],
         surname: decodedToken[3],
-        mail: decodedToken[4]
-
+        mail: decodedToken[4],
+        phone : decodedToken[5]
     };
 }
 export {TokenDecode};
