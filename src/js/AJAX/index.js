@@ -1,6 +1,6 @@
 import {attachSearchEventListener} from "./search.js";
 import {attachLoginUserDisplayEventListener, attachLoginPraticienDisplayEventListener, attachDisconnectEventListener} from "./login.js";
-import {displayHome, displayHomeTopBar} from "./home.js";
+import {displayHome, displayHomeTopBar, attachReturnHomeEventListener} from "./home.js";
 console.log("index.js loaded");
 
 
@@ -11,18 +11,6 @@ document.addEventListener("DOMContentLoaded", function() {
         displayHomeTopBar();
     }
 });
-
-function attachReturnHomeEventListener() {
-    try {
-        document.getElementById("home").addEventListener("click", function (event) {
-            displayHome("");
-        });
-    }
-    catch (e) {
-        //Do nothing
-        //console.error(e);
-    }
-}
 
 
 //Yanis Part

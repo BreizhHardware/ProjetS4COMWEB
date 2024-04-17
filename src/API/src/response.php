@@ -47,7 +47,7 @@ class Response
         echo json_encode($data);
     }
 
-    static function HTTP404($data): void
+    public static function HTTP404($data): void
     {
         header('Content-Type: application/json; charset=utf-8');
         header('Cache-control: no-store, no-cache, must-revalidate');
@@ -56,7 +56,7 @@ class Response
         echo json_encode($data);
     }
 
-    static function HTTP405($data): void
+    public static function HTTP405($data): void
     {
         header('Content-Type: application/json; charset=utf-8');
         header('Cache-control: no-store, no-cache, must-revalidate');
@@ -64,6 +64,15 @@ class Response
         http_response_code(405);
 
 
+        echo json_encode($data);
+    }
+
+    public static function HTTP418($data): void
+    {
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-control: no-store, no-cache, must-revalidate');
+        header('Pragma: no-cache');
+        http_response_code(418);
         echo json_encode($data);
     }
 }
