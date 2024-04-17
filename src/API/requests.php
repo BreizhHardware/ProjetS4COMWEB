@@ -131,6 +131,11 @@ $router->GET('/api/rdv-praticient', ["id"], function($id){
     //getAllLieux($pdo);
 });
 
+$router->GET('/api/rdv-praticient/getAllLieux', [], function(){
+    global $pdo;
+    getAllLieux($pdo);
+});
+
 $router->GET('/api/rdv-patient', ["id"], function($id){
     global $pdo;
     dbRequestRdvPatient($pdo, $id);
