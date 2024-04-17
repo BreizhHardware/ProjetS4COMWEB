@@ -144,7 +144,6 @@ function displayHome(text) {
 
 function displayProfile() {
     let user = TokenDecode(sessionStorage.getItem("token"));
-    console.log(user);
     if (user !== null) {
         let container = document.getElementById("content");
         container.innerHTML = "";
@@ -198,82 +197,58 @@ function changePasswordMailAndPhone(currentPassword, newPassword, currentMail, n
     if (currentPassword && newPassword){
         if (currentPhone && newPhone){
             if(currentMail && newMail) {
-                let data = {
-                    id: user.id,
-                    currentPassword: currentPassword,
-                    newPassword: newPassword,
-                    currentMail: currentMail,
-                    newMail: newMail,
-                    currentPhone: currentPhone,
-                    newPhone: newPhone
-                };
+                let data = "id=" + user.id + "&currentMail=" + currentMail + "&newMail=" + newMail + "&currentPhone=" + currentPhone + "&newPhone=" + newPhone + "&currentPassword=" + currentPassword + "&newPassword=" + newPassword;
                 ajaxRequest('PUT', "src/API/requests.php/api/change/all", function (data) {
-                    displayHome("Profile mis à jour");
+                    sessionStorage.clear();
+                    displayHome("Profile mis à jour, veuillez vous reconnecter");
                 }, data);
+                return;
             }
-            let data = {
-                id: user.id,
-                currentPassword: currentPassword,
-                newPassword: newPassword,
-                currentPhone: currentPhone,
-                newPhone: newPhone
-            };
+            let data = "id=" + user.id + "&currentPhone=" + currentPhone + "&newPhone=" + newPhone + "&currentPassword=" + currentPassword + "&newPassword=" + newPassword;
             ajaxRequest('PUT', "src/API/requests.php/api/change/phonepassword", function (data) {
-                displayHome("Profile mis à jour");
+                sessionStorage.clear();
+                displayHome("Profile mis à jour, veuillez vous reconnecter");
             }, data);
+            return;
         }
         if (currentMail && newMail){
-            let data = {
-                id: user.id,
-                currentPassword: currentPassword,
-                newPassword: newPassword,
-                currentMail: currentMail,
-                newMail: newMail
-            };
+            let data = "id=" + user.id + "&currentMail=" + currentMail + "&newMail=" + newMail + "&currentPassword=" + currentPassword + "&newPassword=" + newPassword;
             ajaxRequest('PUT', "src/API/requests.php/api/change/mailpassword", function (data) {
-                displayHome("Profile mis à jour");
+                sessionStorage.clear();
+                displayHome("Profile mis à jour, veuillez vous reconnecter")
             }, data);
+            return;
         }
-        let data = {
-            id: user.id,
-            currentPassword: currentPassword,
-            newPassword: newPassword
-        };
+        let data = "id=" + user.id + "&currentPassword=" + currentPassword + "&newPassword=" + newPassword;
         ajaxRequest('PUT', "src/API/requests.php/api/change/password", function (data) {
-            displayHome("Profile mis à jour");
+            sessionStorage.clear();
+            displayHome("Profile mis à jour, veuillez vous reconnecter")
         }, data);
+        return;
     }
     if (currentPhone && newPhone){
         if(currentMail && newMail) {
-            let data = {
-                id: user.id,
-                currentMail: currentMail,
-                newMail: newMail,
-                currentPhone: currentPhone,
-                newPhone: newPhone
-            };
+            let data = "id=" + user.id + "&currentMail=" + currentMail + "&newMail=" + newMail + "&currentPhone=" + currentPhone + "&newPhone=" + newPhone;
             ajaxRequest('PUT', "src/API/requests.php/api/change/mailphone", function (data) {
-                displayHome("Profile mis à jour");
+                sessionStorage.clear();
+                displayHome("Profile mis à jour, veuillez vous reconnecter")
             }, data);
+            return;
         }
-        let data = {
-            id: user.id,
-            currentPhone: currentPhone,
-            newPhone: newPhone
-        };
+        let data = "id=" + user.id + "&currentPhone=" + currentPhone + "&newPhone=" + newPhone;
         ajaxRequest('PUT', "src/API/requests.php/api/change/phone", function (data) {
-            displayHome("Profile mis à jour");
+            sessionStorage.clear();
+            displayHome("Profile mis à jour, veuillez vous reconnecter")
         }, data);
+        return;
     }
     if(currentMail && newMail) {
-        let data = {
-            id: user.id,
-            currentMail: currentMail,
-            newMail: newMail
-        };
+        let data = "id=" + user.id + "&currentMail=" + currentMail + "&newMail=" + newMail;
         ajaxRequest('PUT', "src/API/requests.php/api/change/mail", function (data) {
-            displayHome("Profile mis à jour");
+            sessionStorage.clear();
+            displayHome("Profile mis à jour, veuillez vous reconnecter");
         }, data);
+        return;
     }
 }
 
