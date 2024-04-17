@@ -1,4 +1,4 @@
-import {displayHome, displayHomeTopBar} from "./home.js";
+import {displayHome, attachReturnHomeEventListener} from "./home.js";
 console.log("login.js loaded");
 
 function displayLoginUser() {
@@ -55,6 +55,7 @@ function displayLoginUser() {
     else {
         displayHome("Vous êtes déjà connecté");
     }
+    attachReturnHomeEventListener();
 }
 
 function displayLoginPraticien() {
@@ -111,6 +112,7 @@ function displayLoginPraticien() {
     else {
         displayHome("Vous êtes déjà connecté");
     }
+    attachReturnHomeEventListener();
 }
 
 function displaySignUpPraticien() {
@@ -210,6 +212,7 @@ function displaySignUpPraticien() {
     else {
         displayHome("Vous êtes déjà connecté");
     }
+    attachReturnHomeEventListener();
 }
 
 function displaySignUpUser() {
@@ -299,6 +302,7 @@ function displaySignUpUser() {
     else {
         displayHome("Vous êtes déjà connecté");
     }
+    attachReturnHomeEventListener();
 }
 
 function disconnect() {

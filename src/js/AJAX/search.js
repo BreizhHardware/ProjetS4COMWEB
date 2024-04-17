@@ -1,5 +1,6 @@
-console.log("search.js loaded");
+import {attachReturnHomeEventListener, attachProfileEventListener, horizontalDropdown} from "./home.js";
 import {attachRDVEventListener} from "./take-rdv.js";
+console.log("search.js loaded");
 
 function displaySearchResults(data) {
     let container = document.getElementById("content");
@@ -55,6 +56,9 @@ function displaySearchTopBar(){
         </form>`;
 
     attachSearchEventListener();
+    attachReturnHomeEventListener();
+    attachProfileEventListener();
+    horizontalDropdown();
 }
 
 function removeSearchTopBar(){
