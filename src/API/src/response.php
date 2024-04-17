@@ -73,6 +73,6 @@ class Response
         header('Cache-control: no-store, no-cache, must-revalidate');
         header('Pragma: no-cache');
         http_response_code(418);
-        echo json_encode($data);
+        echo json_encode($data); // I'm a teapot
     }
 }
