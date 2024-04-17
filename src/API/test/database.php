@@ -49,7 +49,7 @@ function dbRequestRdvPatient($pdo, $id){
     INNER JOIN lieu on lieu.l_id = rendez_vous.l_id
     
     WHERE NOW() <= (rdv_date + rdv_time) AND patient.p_id = :id
-    ORDER BY rdv_date, rdv_time ASC");
+    ORDER BY rdv_date ASC, rdv_time ASC");
 
     $statement->bindParam(':id', $id);
     $statement->execute();
@@ -71,7 +71,7 @@ function getPastRdvByPatient($pdo, $id){
     INNER JOIN lieu on lieu.l_id = rendez_vous.l_id
     
     WHERE NOW() > (rdv_date + rdv_time) AND patient.p_id = :id
-    ORDER BY rdv_date, rdv_time ASC");
+    ORDER BY rdv_date DESC, rdv_time DESC LIMIT 5");
     $statement->bindParam(':id', $id);
     $statement->execute();
     $result = $statement->fetchAll(PDO::FETCH_ASSOC);
