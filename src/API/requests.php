@@ -5,6 +5,7 @@ require_once '../php/constants.php';
 require_once '../php/db/dbconnect.php';
 require_once '../php/db/Search.php';
 require_once '../php/db/Login.php';
+require_once '../php/db/Signup.php';
 require_once '../php/db/Calendrier.php';
 require_once 'test/database.php';
 ini_set('display_errors', 1);
@@ -65,10 +66,21 @@ $router->POST('/api/login/patient', ["mail", "password"], function($mail, $passw
     loginPatient::Login($pdo, $mail, $password);
 });
 
+$router->PUT('/api/signup/patient', ["mail", "password", "name", "surname", "phone"], function($mail, $password, $name, $surname, $phone){
+    global $pdo;
+    SignupPatient::Insert($pdo, $mail, $password, $name, $surname, $phone);
+});
+
 $router->POST('/api/login/medecin', ["mail", "password"], function($mail, $password){
     global $pdo;
     loginMedecin::Login($pdo, $mail, $password);
 });
+
+$router->PUT('/api/signup/medecin', ["name", "surname", "mail", "password", "specialite", "phone", "postal"], function($name, $surname, $mail, $password, $specialite, $phone, $postal){
+    global $pdo;
+    SignupMedecin::insertMedecin($pdo, $name, $surname, $mail, $password, $specialite, $phone, $postal);
+});
+
 $router->PUT('/api/requests', ["test"], function($test){
     echo json_encode($test);
 });

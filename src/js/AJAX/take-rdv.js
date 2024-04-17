@@ -1,0 +1,150 @@
+console.log("take-rdv.js loaded");
+import {displayHome} from "./home.js";
+
+function displayRDVForDate(data) {
+    let container = document.getElementById("rdv-list");
+    container.innerHTML = "";
+    let count = 0;
+    data.forEach(function(element) {
+        try{
+            let card = document.createElement("div");
+            card.classList.add("card");
+            element.rdv_time = element.rdv_time.slice(0, 5);
+            card.innerHTML = `
+            <div class="card-body">
+                <h5 class="card-title">${element.rdv_time}</h5>
+                <p class="card-text">Adresse: ${element.l_adress} <br>
+                Ville: ${element.l_city} ${element.l_postal}</p>
+                <button type="submit" class="btn btn-danger" id="rdv-id-${element.rdv_id}">Prendre ce rendez-vous</button>
+            </div>`;
+            container.appendChild(card);
+            count++;
+        } catch (e) {
+            //Do nothing
+            //console.error(e);
+        }
+    });
+    if(count === 0) {
+        container.innerHTML = "<h1>Aucun rendez-vous</h1>";
+    }
+    else {
+        let resultText = document.createElement("h1");
+        resultText.textContent = count + " rendez-vous";
+        container.insertBefore(resultText, container.firstChild);
+        attachPrendreRDVEventListener();
+    }
+}
+
+function displayCalendar(data) {
+    let container = document.getElementById("content");
+    container.innerHTML = "";
+    let mainDiv = document.createElement("div");
+    mainDiv.classList.add("row");
+
+    // Colonne de gauche
+    let leftCol = document.createElement("div");
+    leftCol.classList.add("col", "h-100", "border-dark", "border-3", "justify-content-center", "text-center", "ms-3");
+    let leftDiv = document.createElement("div");
+    leftDiv.classList.add("d-flex", "flex-column", "justify-content-center", "gap-6");
+
+    // Calendrier de sélection de date
+    let form = document.createElement("form");
+    form.classList.add("mt-3");
+    form.id = "date-selection-form";
+    let label = document.createElement("label");
+    label.setAttribute("for", "date");
+    label.textContent = "Choisissez une date :";
+    form.appendChild(label);
+    let input = document.createElement("input");
+    input.setAttribute("type", "date");
+    input.setAttribute("name", "start");
+    input.setAttribute("id", "date");
+    input.classList.add("mt-2", "form-control");
+    form.appendChild(input);
+    let submit = document.createElement("input");
+    submit.setAttribute("type", "submit");
+    submit.setAttribute("value", "Valider");
+    submit.classList.add("mt-2", "btn", "btn-outline-danger");
+    form.appendChild(submit);
+    leftDiv.appendChild(form);
+
+    // Carte du médecin
+    let medecinCard = document.createElement("div");
+    medecinCard.classList.add("card", "mx-auto", "d-flex", "flex-row");
+    medecinCard.innerHTML = `
+        <div class="row g-0">
+            <div class="col-md-4">
+                <img src="src/img/Medecin_test.jpeg" class="img-fluid rounded-start" alt="doctor" width="300" height="300">
+            </div>
+            <div class="col-md-8">
+                <div class="card-body">
+                    <h5 class="card-title">${data[0].m_surname} ${data[0].m_name}</h5>
+                    <h6 class="card-subtitle mb-2 text-body-secondary">${data[0].m_specialty}</h6>
+                </div>
+            </div>
+        </div>`;
+    leftDiv.appendChild(medecinCard);
+
+    leftCol.appendChild(leftDiv);
+    mainDiv.appendChild(leftCol);
+
+    // Colonne de droite
+    let rightCol = document.createElement("div");
+    rightCol.classList.add("col-8", "h-100", "border-start", "border-dark", "border-3", "me-3");
+
+    // Liste des rendez-vous
+    let rdvList = document.createElement("div");
+    rdvList.classList.add("mt-3", "d-flex", "flex-column", "gap-3");
+    rdvList.id = "rdv-list";
+    rightCol.appendChild(rdvList);
+
+    mainDiv.appendChild(rightCol);
+    container.appendChild(mainDiv);
+    displayRDVForDate(data);
+    document.getElementById("date-selection-form").addEventListener("submit", function(event) {
+        event.preventDefault();
+        let date = document.getElementById("date").value;
+        let id = data[0].m_id; // Assuming 'data' is accessible in this scope and contains the doctor's details
+        ajaxRequest('GET', "src/API/requests.php/api/rdv-date?date=" + date + "&id=" + id, function (data) {
+            displayRDVForDate(data);
+        });
+    });
+}
+
+function attachRDVEventListener() {
+    let buttons = document.querySelectorAll("button[id^='m-id-']");
+    buttons.forEach(function (button) {
+        button.addEventListener("click", function (event) {
+            let id = event.target.id.split("-")[2]
+            let today = new Date();
+            let date = today.getFullYear() + "-" + (today.getMonth() + 1).toString().padStart(2, "0") + "-" + today.getDate().toString().padStart(2, "0");
+            ajaxRequest('GET', "src/API/requests.php/api/rdv-date?date=" + date + "&id=" + id, function (data) {
+                displayCalendar(data);
+            });
+        });
+    });
+}
+
+function attachPrendreRDVEventListener() {
+    let buttons = document.querySelectorAll("button[id^='rdv-id-']");
+    buttons.forEach(function (button) {
+        button.addEventListener("click", function (event) {
+            if(sessionStorage.getItem("token") === null) {
+                displayHome("Vous devez être connecté pour prendre un rendez-vous");
+            }
+            else{
+                let RDVid = event.target.id.split("-")[2];
+                let data = "rdv_id=" + RDVid + "&patient_id=" + 1;
+                ajaxRequest('PUT', "src/API/requests.php/api/rdv", function (returnData){
+                    if (returnData.success) {
+                        displayHome("Rendez-vous pris avec succès");
+                    } else {
+                        alert("Erreur lors de la prise de rendez-vous");
+                    }
+                }, data);
+            }
+        });
+    });
+}
+
+export {attachRDVEventListener};

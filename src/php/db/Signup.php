@@ -2,7 +2,8 @@
 
 class SignupPatient
 {
-    public static function Insert($pdo,$name,$surname,$mail,$password,$phone){
+    public static function Insert($pdo, $mail, $password, $name, $surname, $phone): void
+    {
         $password = password_hash($password, PASSWORD_ARGON2ID);
         $query = $pdo->prepare("INSERT INTO patient (p_name,p_surname,p_mail,p_password,p_phone) VALUES (:name,:surname,:mail,:password,:phone)");
         $query->bindParam(':name', $name);
@@ -17,9 +18,9 @@ class SignupPatient
         $query->execute();
         $result = $query->fetch(PDO::FETCH_ASSOC);
         if ($result['count'] == 0) {
-            return false;
+            Response::HTTP401(['message' => 'Signup failed', 'token' => 0]);
         } else {
-            return true;
+            Response::HTTP200(['message' => 'Signup success', 'success' => true]);
         }
     }
 
@@ -27,7 +28,7 @@ class SignupPatient
 
 class SignupMedecin
 {
-    public static function insertMedecin($pdo,$name,$surname,$mail,$password,$specialite,$phone,$postal) {
+    public static function insertMedecin($pdo, $name, $surname, $mail, $password, $specialite, $phone, $postal) {
         $password = password_hash($password, PASSWORD_ARGON2ID);
         $query = $pdo->prepare("INSERT INTO medecin (m_name,m_surname,m_mail,m_password,m_specialty,m_phone,m_postal) VALUES (:name,:surname,:mail,:password,:specialite,:phone,:postal)");
         $query->bindParam(':name', $name);
@@ -44,9 +45,9 @@ class SignupMedecin
         $query->execute();
         $result = $query->fetch(PDO::FETCH_ASSOC);
         if ($result['count'] == 0) {
-            return false;
+            Response::HTTP401(['message' => 'Signup failed', 'token' => 0]);
         } else {
-            return true;
+            Response::HTTP200(['message' => 'Signup success', 'success' => true]);
         }
     }
 }

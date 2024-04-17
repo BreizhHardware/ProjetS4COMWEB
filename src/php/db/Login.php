@@ -92,6 +92,7 @@ class LoginPatient {
         $result = $query->fetch(PDO::FETCH_ASSOC);
 
         if ($result['count'] == 0) {
+            Response::HTTP404(['message' => 'Mail not found']);
             return false;
         } else {
             return true;
@@ -101,15 +102,15 @@ class LoginPatient {
     public static function Login($pdo,$mail,$password) : void
     {
         if(LoginPatient::checkMail($pdo,$mail)){
-            $query = $pdo->prepare("SELECT p_id,p_password FROM patient where p_mail = :mail");
+            $query = $pdo->prepare("SELECT p_id,p_password,p_name,p_surname,p_mail FROM patient where p_mail = :mail");
             $query->bindParam(':mail', $mail);
             $query->execute();
             $result = $query->fetch(PDO::FETCH_ASSOC);
 
             if(password_verify($password,$result['p_password'])){
-                Response::HTTP200(['message' => 'Login success', 'id' => $result['p_id']]);
+                Response::HTTP200(['message' => 'Login success', 'token' => base64_encode(bin2hex("patient:".strval($result['p_id']).":".$result['p_name'].":".$result['p_surname'].":".$result['p_mail']))]);
             } else {
-                Response::HTTP401(['message' => 'Login failed', 'id' => 0]);
+                Response::HTTP401(['message' => 'Login failed', 'token' => 0]);
             }
         }
     }
@@ -124,6 +125,7 @@ class LoginMedecin {
         $result = $query->fetch(PDO::FETCH_ASSOC);
 
         if ($result['count'] == 0) {
+            Response::HTTP404(['message' => 'Mail not found']);
             return false;
         } else {
             return true;
@@ -133,15 +135,15 @@ class LoginMedecin {
     public static function Login($pdo,$mail,$password) : void
     {
         if(LoginMedecin::checkMail($pdo,$mail)){
-            $query = $pdo->prepare("SELECT m_id, m_password FROM medecin where m_mail = :mail");
+            $query = $pdo->prepare("SELECT m_id, m_password,m_name,m_surname,m_mail FROM medecin where m_mail = :mail");
             $query->bindParam(':mail', $mail);
             $query->execute();
             $result = $query->fetch(PDO::FETCH_ASSOC);
 
             if(password_verify($password,$result['m_password'])){
-                Response::HTTP200(['message' => 'Login success', 'id' => $result['m_id']]);
+                Response::HTTP200(['message' => 'Login success', 'token' => base64_encode(bin2hex("medecin:".strval($result['m_id']).":".$result['m_name'].":".$result['m_surname'].":".$result['m_mail']))]);
             } else {
-                Response::HTTP401(['message' => 'Login failed', 'id' => 0]);
+                Response::HTTP401(['message' => 'Login failed', 'token' => 0]);
             }
         }
     }
