@@ -190,6 +190,9 @@ function displayProfile() {
             changePasswordMailAndPhone(currentPassword, newPassword, currentMail, newMail, currentPhone, newPhone);
         });
     }
+    attachReturnHomeEventListener();
+    attachProfileEventListener();
+    horizontalDropdown();
 }
 
 function changePasswordMailAndPhone(currentPassword, newPassword, currentMail, newMail, currentPhone, newPhone) {
@@ -275,4 +278,16 @@ function horizontalDropdown(){
     });
 }
 
-export {displayHome, displayHomeTopBar};
+function attachReturnHomeEventListener() {
+    try {
+        document.getElementById("home").addEventListener("click", function (event) {
+            displayHome("");
+        });
+    }
+    catch (e) {
+        //Do nothing
+        //console.error(e);
+    }
+}
+
+export {displayHome, displayHomeTopBar, attachReturnHomeEventListener, attachProfileEventListener, horizontalDropdown};

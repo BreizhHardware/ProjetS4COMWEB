@@ -12,6 +12,8 @@ function displayAlert(text) {
 
 function clearAlert() {
     let alert = document.getElementById("Alert");
+    if(alert == null)
+        return;
     alert.innerHTML = "";
 }
 
