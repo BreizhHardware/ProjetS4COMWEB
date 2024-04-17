@@ -23,7 +23,7 @@ session_start();
 ?>
  <body style="background-color: #EEF2F7">
  <div id="topbar">
-     <a href="index.php">
+     <a href="index.html">
          <p id="DoctISEN" class="top-0">
              Doct'ISEN
          </p>
@@ -88,7 +88,7 @@ session_start();
              if(SignupPatient::Insert($pdo,$name,$surname,$mail,$password,$phone)){
                  error_log("Signup success");
                  $_SESSION['id'] = $mail;
-                 echo '<meta http-equiv="refresh" content="0;url=index.php">';
+                 echo '<meta http-equiv="refresh" content="0;url=index.html">';
              } else {
                  error_log('Erreur de connexion');
              }

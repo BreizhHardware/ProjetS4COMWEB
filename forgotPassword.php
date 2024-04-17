@@ -21,7 +21,7 @@ $pdo = dbConnect();
 ?>
 <body style="background-color: #EEF2F7">
 <div id="topbar">
-    <a href="index.php">
+    <a href="index.html">
         <p id="DoctISEN" class="top-0">
             Doct'ISEN
         </p>
