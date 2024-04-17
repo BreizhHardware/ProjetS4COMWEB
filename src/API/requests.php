@@ -7,6 +7,7 @@ require_once '../php/db/Search.php';
 require_once '../php/db/Login.php';
 require_once '../php/db/Signup.php';
 require_once '../php/db/Calendrier.php';
+require_once '../php/db/Patient.php';
 require_once 'test/database.php';
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
@@ -79,6 +80,41 @@ $router->POST('/api/login/medecin', ["mail", "password"], function($mail, $passw
 $router->PUT('/api/signup/medecin', ["name", "surname", "mail", "password", "specialite", "phone", "postal"], function($name, $surname, $mail, $password, $specialite, $phone, $postal){
     global $pdo;
     SignupMedecin::insertMedecin($pdo, $name, $surname, $mail, $password, $specialite, $phone, $postal);
+});
+
+$router->PUT('/api/change/all', ["id", "currentPassword", "newPassword", "currentMail", "newMail", "currentPhone", "newPhone"], function($id, $currentPassword, $newPassword, $currentMail, $newMail, $currentPhone, $newPhone){
+    global $pdo;
+    Patient::updateAll($pdo, $id, $currentPassword, $newPassword, $currentPhone, $newPhone, $currentMail, $newMail);
+});
+
+$router->PUT('/api/change/mailphone', ["id", "currentMail", "newMail", "currentPhone", "newPhone"], function($id, $currentMail, $newMail, $currentPhone, $newPhone){
+    global $pdo;
+    Patient::updatePhoneAndMail($pdo, $id, $currentPhone, $newPhone, $currentMail, $newMail);
+});
+
+$router->PUT('/api/change/mailpassword', ["id", "currentMail", "newMail", "currentPassword", "newPassword"], function($id, $currentMail, $newMail, $currentPassword, $newPassword){
+    global $pdo;
+    Patient::updatePasswordAndMail($pdo, $id, $currentPassword, $newPassword, $currentMail, $newMail);
+});
+
+$router->PUT('/api/change/phonepassword', ["id", "currentPhone", "newPhone", "currentPassword", "newPassword"], function($id, $currentPhone, $newPhone, $currentPassword, $newPassword){
+    global $pdo;
+    Patient::updatePasswordAndPhone($pdo, $id, $currentPassword, $newPassword, $currentPhone, $newPhone);
+});
+
+$router->PUT('/api/change/password', ["id", "currentPassword", "newPassword"], function($id, $currentPassword, $newPassword){
+    global $pdo;
+    Patient::updatePassword($pdo, $id, $currentPassword, $newPassword);
+});
+
+$router->PUT('/api/change/phone', ["id", "currentPhone", "newPhone"], function($id, $currentPhone, $newPhone){
+    global $pdo;
+    Patient::updatePhone($pdo, $id, $currentPhone, $newPhone);
+});
+
+$router->PUT('/api/change/mail', ["id", "currentMail", "newMail"], function($id, $currentMail, $newMail){
+    global $pdo;
+    Patient::updateMail($pdo, $id, $currentMail, $newMail);
 });
 
 $router->PUT('/api/requests', ["test"], function($test){

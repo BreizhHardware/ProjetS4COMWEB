@@ -1,5 +1,7 @@
-console.log("take-rdv.js loaded");
 import {displayHome} from "./home.js";
+import {TokenDecode} from "./lib.js";
+console.log("take-rdv.js loaded");
+
 
 function displayRDVForDate(data) {
     let container = document.getElementById("rdv-list");
@@ -104,7 +106,7 @@ function displayCalendar(data) {
     document.getElementById("date-selection-form").addEventListener("submit", function(event) {
         event.preventDefault();
         let date = document.getElementById("date").value;
-        let id = data[0].m_id; // Assuming 'data' is accessible in this scope and contains the doctor's details
+        let id = data[0].m_id;
         ajaxRequest('GET', "src/API/requests.php/api/rdv-date?date=" + date + "&id=" + id, function (data) {
             displayRDVForDate(data);
         });
@@ -133,15 +135,22 @@ function attachPrendreRDVEventListener() {
                 displayHome("Vous devez être connecté pour prendre un rendez-vous");
             }
             else{
-                let RDVid = event.target.id.split("-")[2];
-                let data = "rdv_id=" + RDVid + "&patient_id=" + 1;
-                ajaxRequest('PUT', "src/API/requests.php/api/rdv", function (returnData){
-                    if (returnData.success) {
-                        displayHome("Rendez-vous pris avec succès");
-                    } else {
-                        alert("Erreur lors de la prise de rendez-vous");
-                    }
-                }, data);
+                let decodedToken = TokenDecode(sessionStorage.getItem("token"));
+                if(decodedToken.type !== "patient") {
+                    displayHome("Vous devez être un patient pour prendre un rendez-vous");
+                }
+                else {
+                    let RDVid = event.target.id.split("-")[2];
+                    const id = decodedToken.id;
+                    let data = "rdv_id=" + RDVid + "&patient_id=" + id;
+                    ajaxRequest('PUT', "src/API/requests.php/api/rdv", function (returnData){
+                        if (returnData.success) {
+                            displayHome("Rendez-vous pris avec succès");
+                        } else {
+                            alert("Erreur lors de la prise de rendez-vous");
+                        }
+                    }, data);
+                }
             }
         });
     });
