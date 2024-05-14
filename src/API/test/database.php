@@ -111,6 +111,7 @@ function getAllLieux($pdo){
 }
 
 function CreateRDV($pdo, $medID, $date, $time, $lieu){
+    error_log($lieu. ', ' . $date . ', ' . $time . ', ' . $medID);
     $lieu = explode(', ', $lieu);
     $adress = $lieu[0] . ', ' . $lieu[1];
     $postal = $lieu[2];
@@ -131,7 +132,9 @@ function CreateRDV($pdo, $medID, $date, $time, $lieu){
         $statement->execute();
         Response::HTTP200(["Success" => "RDV created"]);
     }
-    Response::HTTP404(["Error" => "Lieu not found"]);
+    else {
+        Response::HTTP404(["Error" => "Lieu not found"]);
+    }
 }
 
 function DeleteEmptyRdv($pdo, $id)

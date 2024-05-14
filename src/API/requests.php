@@ -128,7 +128,6 @@ $router->DELETE('/api/requests', ["test"], function($test){
 $router->GET('/api/rdv-praticient', ["id"], function($id){
     global $pdo;
     dbRequestRdvPraticien($pdo, $id);
-    //getAllLieux($pdo);
 });
 
 $router->GET('/api/rdv-praticient/getAllLieux', [], function(){
