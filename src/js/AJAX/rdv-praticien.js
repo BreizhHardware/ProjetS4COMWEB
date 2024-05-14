@@ -1,4 +1,4 @@
-import {TokenDecode} from "./lib";
+import {TokenDecode} from "./lib.js";
 
 function ButtonShowRdvPraticient() {
     try {
