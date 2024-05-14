@@ -1,6 +1,6 @@
 import {attachSearchEventListener} from "./search.js";
 import {attachLoginUserDisplayEventListener, attachLoginPraticienDisplayEventListener, attachDisconnectEventListener} from "./login.js";
-import {TokenDecode} from "./lib.js";
+//import {TokenDecode} from "./lib.js";
 import {displayHome, displayHomeTopBar, attachReturnHomeEventListener} from "./home.js";
 import {ButtonShowRdvPraticient} from "./rdv-praticien.js";
 
