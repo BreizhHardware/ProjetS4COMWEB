@@ -14,7 +14,7 @@ function checkMedecin(){
             return true;
         } else {
             if($token[0] == "patient"){
-                echo '<meta http-equiv="refresh" content="0;url=index.php">';
+                echo '<meta http-equiv="refresh" content="0;url=index.html">';
                 return false;
             } else {
                 echo '<meta http-equiv="refresh" content="0;url=login-praticien.php">';
@@ -22,7 +22,7 @@ function checkMedecin(){
             }
         }
     } else {
-        echo '<meta http-equiv="refresh" content="0;url=index.php">';
+        echo '<meta http-equiv="refresh" content="0;url=index.html">';
         return false;
     }
 }
@@ -34,7 +34,7 @@ function checkPatient(){
             return true;
         } else {
             if($token[0] == "medecin"){
-                echo '<meta http-equiv="refresh" content="0;url=index.php">';
+                echo '<meta http-equiv="refresh" content="0;url=index.html">';
                 return false;
             } else {
                 echo '<meta http-equiv="refresh" content="0;url=login.php">';
@@ -42,7 +42,7 @@ function checkPatient(){
             }
         }
     } else {
-        echo '<meta http-equiv="refresh" content="0;url=index.php">';
+        echo '<meta http-equiv="refresh" content="0;url=index.html">';
         return false;
     }
 }
