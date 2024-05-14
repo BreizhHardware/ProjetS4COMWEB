@@ -16,10 +16,6 @@ $pdo = dbConnect();
 
 $router = new Router();
 
-$router->GET('/api/requests', ["test"], function($test){
-    echo json_encode($test);
-});
-
 $router->GET('/api/search-type', ["type"], function($type){
     global $pdo;
     searchDoctor($pdo, $type);
@@ -57,9 +53,6 @@ $router->GET('/api/praticien', ["id"], function($id){
 $router->PUT('/api/rdv', ["rdv_id", "patient_id"], function($rdv_id, $patient_id){
     global $pdo;
     takeRDV($pdo, $rdv_id, $patient_id);
-});
-$router->POST('/api/requests', ["test"], function($test){
-    echo json_encode($test);
 });
 
 $router->POST('/api/login/patient', ["mail", "password"], function($mail, $password){
@@ -117,13 +110,10 @@ $router->PUT('/api/change/mail', ["id", "currentMail", "newMail"], function($id,
     Patient::updateMail($pdo, $id, $currentMail, $newMail);
 });
 
-$router->PUT('/api/requests', ["test"], function($test){
-    echo json_encode($test);
-});
 
-$router->DELETE('/api/requests', ["test"], function($test){
-    echo json_encode($test);
-});
+//Yanis Part
+
+
 
 $router->GET('/api/rdv-praticient', ["id"], function($id){
     global $pdo;
@@ -135,9 +125,13 @@ $router->GET('/api/rdv-praticient/getAllLieux', [], function(){
     getAllLieux($pdo);
 });
 
-$router->GET('/api/rdv-patient', ["id"], function($id){
+$router->GET('/api/next-rdv-patient', ["id"], function($id){
     global $pdo;
     dbRequestRdvPatient($pdo, $id);
+});
+
+$router->GET('/api/past-rdv-patient', ["id"], function($id){
+    global $pdo;
     getPastRdvByPatient($pdo, $id);
 });
 
@@ -155,5 +149,8 @@ $router->POST('/api/create-rdv', ["medID", "date", "time", "lieu"], function($me
     global $pdo;
     CreateRDV($pdo, $medID, $date, $time, $lieu);
 });
+
+
+//End of Yanis Part
 
 $router->run();

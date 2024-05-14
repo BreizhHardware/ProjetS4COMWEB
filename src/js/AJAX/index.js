@@ -20,6 +20,10 @@ document.addEventListener("DOMContentLoaded", function() {
     ButtonShowRdvPraticient();
 });
 
+document.addEventListener("DOMContentLoaded", function() {
+    ButtonShowRdvPatient();
+});
+
 //End Call
 
 ButtonShowRdvPraticient();
