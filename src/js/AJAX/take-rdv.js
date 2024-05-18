@@ -156,4 +156,4 @@ function attachPrendreRDVEventListener() {
     });
 }
 
-export {attachRDVEventListener};
+export {attachRDVEventListener, displayCalendar};

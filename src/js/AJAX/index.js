@@ -3,6 +3,7 @@ import {attachLoginUserDisplayEventListener, attachLoginPraticienDisplayEventLis
 //import {TokenDecode} from "./lib.js";
 import {displayHome, displayHomeTopBar, attachReturnHomeEventListener} from "./home.js";
 import {ButtonShowRdvPraticient} from "./rdv-praticien.js";
+import {ButtonShowRdvPatient} from "./rdv-patient.js";
 
 console.log("index.js loaded");
 
@@ -18,6 +19,10 @@ document.addEventListener("DOMContentLoaded", function() {
 
 document.addEventListener("DOMContentLoaded", function() {
     ButtonShowRdvPraticient();
+});
+
+document.addEventListener("DOMContentLoaded", function() {
+    ButtonShowRdvPatient();
 });
 
 //End Call
