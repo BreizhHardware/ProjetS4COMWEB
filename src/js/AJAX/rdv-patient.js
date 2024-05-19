@@ -39,8 +39,6 @@ function ButtonShowRdvPatient() {
                     DisplayRDV(the_rdv, nextRDV);
 
                     searchbar.classList.add("col", "h-100");
-
-                    displaySearchTopBar();
                     searchbar.innerHTML = `
                                 <form class="input-group p-5" onsubmit="performSearch(event)" method="post">
                                 <input type="text" aria-label="First name" class="form-control" id="nom" name="nom" placeholder="Nom, spécialité">
@@ -94,8 +92,9 @@ function DisplayNextRDVPatient(next_rdv, rdv){
 
 
 function attachEventListener(i, rdv) {
-    document.getElementById("retake-rdv-" + i + "-" + rdv[i].med_id).addEventListener("click", function () {
-        let id = rdv[i].med_id;
+    document.getElementById("retake-rdv-" + i + "-" + rdv[i].m_id).addEventListener("click", function () {
+        console.log("Retake RDV")
+        let id = rdv[i].m_id;
         let today = new Date();
         let date = today.getFullYear() + "-" + (today.getMonth() + 1).toString().padStart(2, "0") + "-" + today.getDate().toString().padStart(2, "0");
         ajaxRequest('GET', "src/API/requests.php/api/rdv-date?date=" + date + "&id=" + id, function (data) {
@@ -121,7 +120,7 @@ function DisplayPastRDVPatient(past_rdv, rdv) {
                 "<h5 class='card-title'>" + rdv[i].medecin + "</h5>" +
                 "<h6 class='card-subtitle mb-2 text-body-secondary'>" + rdv[i].med_spe + "</h6>" +
                 "</div> <div class=\"card-footer\"> " +
-                "<button id='retake-rdv-" + i + "-" + rdv[i].med_id + "'>Reprendre rendez-vous</button> " +
+                "<button id='retake-rdv-" + i + "-" + rdv[i].m_id + "'>Reprendre rendez-vous</button> " +
                 "</div> </div>";
             attachEventListener(i, rdv);
         }
@@ -132,20 +131,25 @@ function DisplayPastRDVPatient(past_rdv, rdv) {
 
 function attachEventListenerDeplacer(rdv){
     document.getElementById("deplacer_button").addEventListener("click", function () {
-        let id = rdv[i].med_id;
+        let id = rdv[0].m_id;
         let today = new Date();
         let date = today.getFullYear() + "-" + (today.getMonth() + 1).toString().padStart(2, "0") + "-" + today.getDate().toString().padStart(2, "0");
-        ajaxRequest('GET', "src/API/requests.php/api/rdv-date?date=" + date + "&id=" + id, function (data) {
-            displayCalendar(data);
+        ajaxRequest('DELETE', "src/API/requests.php/api/cancel-rdv-patient?id=" + id, function () {
+            ajaxRequest('GET', "src/API/requests.php/api/rdv-date?date=" + date + "&id=" + id, function (data) {
+                displayCalendar(data);
+            });
         });
     });
 }
 
 function attachEventListenerAnnuler(rdv){
     document.getElementById("cancel_button").addEventListener("click", function () {
-        let id = rdv.rdv_id;
-        ajaxRequest('POST', "src/API/requests.php/api/cancel-rdv", function (data) {
-        });
+        let id = rdv[0].rdv_id;
+        let data = "id=" + id
+        console.log(data);
+        ajaxRequest('DELETE', "src/API/requests.php/api/cancel-rdv-patient", function (id) {
+            console.log("Rendez-vous annulé");
+        },data);
     });
 
 }
