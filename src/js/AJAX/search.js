@@ -119,4 +119,4 @@ function attachSearchEventListener() {
     }
 }
 
-export {removeSearchTopBar, attachSearchEventListener};
+export {removeSearchTopBar, attachSearchEventListener, displaySearchTopBar};
