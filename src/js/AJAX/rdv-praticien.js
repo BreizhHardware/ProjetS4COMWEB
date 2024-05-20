@@ -22,7 +22,14 @@ function DisplayRDVPraticient(rdv){
     content.innerHTML = "";
     content.innerHTML = '<div class="h-100"> <div class="d-flex flex-row flex-wrap my-5 mx-5 gap-5 justify-content-center text-center">';
     if(count === 0){
-        content.append('<h1>Vous n\'avez pas de rendez-vous</h1>');
+        content.innerHTML += '<div class="card rounded-4 mx-2 pointer">' +
+            '<div class="card-header bg-danger">' +
+            '<div class="d-flex flex-row justify-content-between text-white">' +
+            '<p>  </p>' +
+            '</div>' + '</div>' +
+            '<div class="card-body">' +
+            '<h5 class="card-title"> Vous n\'avez pas de rendez-vous de planifié </h5>' +
+            '</div>' + '</div>';
     }
     else {
         for (let i = 0; i < count; i++) {
