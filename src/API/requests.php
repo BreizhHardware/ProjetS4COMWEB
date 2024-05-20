@@ -150,6 +150,10 @@ $router->POST('/api/create-rdv', ["medID", "date", "time", "lieu"], function($me
     CreateRDV($pdo, $medID, $date, $time, $lieu);
 });
 
+$router->PUT('/api/cancel-rdv-patient', ["id"], function($id){
+    global $pdo;
+    CancelRDVFromPatient($pdo, $id);
+});
 
 //End of Yanis Part
 
