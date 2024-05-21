@@ -1,22 +1,6 @@
 <?php
 require_once('src/response.php');
 
-/*function dbConnect()
-{
-    try
-    {
-        $db = new PDO('pgsql:host='.DB_SERVER.';port='.DB_PORT.';dbname='.DB_NAME, DB_USER, DB_PASSWORD);
-        $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    }
-    catch (PDOException $exception)
-    {
-        error_log('Connection error: '.$exception->getMessage());
-        return false;
-    }
-    return $db;
-}*/
-
-
 function dbRequestRdvPraticien($pdo, $id){
     $statement = $pdo->prepare("SELECT rdv_date, rdv_time, concat(p_name,' ', p_surname) as patient, p_mail, p_phone
     FROM rendez_vous
@@ -32,16 +16,11 @@ function dbRequestRdvPraticien($pdo, $id){
     $statement->execute();
     $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 
-    if (!empty($result)) {
-        Response::HTTP200($result);
-    } else {
-        Response::HTTP404(["error" => "No data found"]);
-    }
-
+    Response::HTTP200($result);
 }
 
 function dbRequestRdvPatient($pdo, $id){
-    $statement = $pdo->prepare("SELECT rdv_date, rdv_time, concat(m_name, ' ', m_surname) as medecin, medecin.m_specialty, medecin.m_id, concat(p_name, ' ', p_surname) as patient, l_adress as adresse, concat(l_postal, ' ', l_city) as ville
+    $statement = $pdo->prepare("SELECT rendez_vous.rdv_id, rdv_date, rdv_time, concat(m_name, ' ', m_surname) as medecin, medecin.m_specialty as med_spe, medecin.m_id, concat(p_name, ' ', p_surname) as patient, l_adress as adresse, concat(l_postal, ' ', l_city) as ville
     FROM rendez_vous
     INNER JOIN patient ON rendez_vous.p_id = patient.p_id
     INNER JOIN propose ON rendez_vous.rdv_id = propose.rdv_id
@@ -49,21 +28,18 @@ function dbRequestRdvPatient($pdo, $id){
     INNER JOIN lieu on lieu.l_id = rendez_vous.l_id
     
     WHERE NOW() <= (rdv_date + rdv_time) AND patient.p_id = :id
-    ORDER BY rdv_date ASC, rdv_time ASC");
+    ORDER BY rdv_date ASC, rdv_time ASC
+    LIMIT 5");
 
     $statement->bindParam(':id', $id);
     $statement->execute();
     $result = $statement->fetchAll(PDO::FETCH_ASSOC);
 
-    if (!empty($result)) {
-        Response::HTTP200($result);
-    } else {
-        Response::HTTP404(["error" => "No data found"]);
-    }
+    Response::HTTP200($result);
 }
 
 function getPastRdvByPatient($pdo, $id){
-    $statement = $pdo->prepare("SELECT rdv_date, rdv_time, concat(m_name, ' ', m_surname) as medecin, medecin.m_specialty, medecin.m_id, concat(p_name, ' ', p_surname) as patient, l_adress as adresse, concat(l_postal, ' ', l_city) as ville
+    $statement = $pdo->prepare("SELECT rdv_date, rdv_time, concat(m_name, ' ', m_surname) as medecin, medecin.m_specialty as med_spe, medecin.m_id, concat(p_name, ' ', p_surname) as patient, l_adress as adresse, concat(l_postal, ' ', l_city) as ville
     FROM rendez_vous
     INNER JOIN patient ON rendez_vous.p_id = patient.p_id
     INNER JOIN propose ON rendez_vous.rdv_id = propose.rdv_id
@@ -137,17 +113,19 @@ function CreateRDV($pdo, $medID, $date, $time, $lieu){
     }
 }
 
-function DeleteEmptyRdv($pdo, $id)
-{
-    $statement = $pdo->prepare("SELECT p_id FROM rendez_vous WHERE rdv_id = :id");
+function CancelEmptyRDV($pdo, $id){
+    $statement = $pdo->prepare("DELETE FROM propose WHERE rdv_id = :id");
     $statement->bindParam(':id', $id);
     $statement->execute();
-    $result = $statement->fetch(PDO::FETCH_ASSOC);
-    if ($result['p_id'] == null) {
-        $statement = $pdo->prepare("DELETE FROM rendez_vous WHERE rdv_id = :id");
-        $statement->bindParam(':id', $id);
-        $statement->execute();
-        Response::HTTP200(["Success" => "RDV deleted"]);
-    }
-    Response::HTTP403(["Forbidden" => "This RDV is not empty"]);
+    $statement = $pdo->prepare("DELETE FROM rendez_vous WHERE rdv_id = :id");
+    $statement->bindParam(':id', $id);
+    $statement->execute();
+    Response::HTTP200(["Success" => "RDV deleted"]);
+}
+
+function CancelRDVFromPatient($pdo, $id){
+    $statement = $pdo->prepare("UPDATE public.rendez_vous SET p_id = null WHERE rdv_id = :id");
+    $statement->bindParam(':id', $id);
+    $statement->execute();
+    Response::HTTP200(["Success" => "RDV deleted"]);
 }

@@ -2,6 +2,8 @@ import {TokenDecode} from "./lib.js";
 import {attachSearchEventListener, removeSearchTopBar} from "./search.js";
 import {displayAlert} from "./alert.js";
 import {attachLoginPraticienDisplayEventListener, attachLoginUserDisplayEventListener, attachDisconnectEventListener} from "./login.js";
+import {ButtonShowRdvPraticient} from "./rdv-praticien.js";
+import {ButtonShowRdvPatient} from "./rdv-patient.js";
 console.log("home.js loaded");
 
 function displayHomeTopBar() {
@@ -57,11 +59,11 @@ function displayHomeTopBar() {
             topbar.innerHTML = `
                 <div id="topInfo">
                             <a id="home">
-                                <p id="DoctISEN" class="top-0 position-fixed">
+                                <p id="DoctISEN" class="top-0">
                                     Doct'ISEN
                                 </p>
                             </a>
-                            <div class="d-flex position-fixed end-0 flex-row align-items-center gap-3 mt-2 top-0">
+                            <div class="d-flex position-absolute end-0 flex-row align-items-center gap-3 mt-2 top-0">
                                 <img src="https://www.gravatar.com/avatar/${mailMD5}?s=64" alt="avatar" id="avatar" style="width: 14.3%; height: auto; border-radius: 50%">
                                 <div class="dropdown">
                                     <a class="text-white dropdown-toggle" id="user-name-dropdown" data-bs-toggle="dropdown">${user.name} ${user.surname}</a>
@@ -137,6 +139,8 @@ function displayHome(text) {
             </footer>`;
     attachSearchEventListener();
     attachLoginUserDisplayEventListener();
+    ButtonShowRdvPraticient();
+    ButtonShowRdvPatient();
     if(text !== ""){
         displayAlert(text);
     }
