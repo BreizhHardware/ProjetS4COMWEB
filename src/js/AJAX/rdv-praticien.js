@@ -20,7 +20,9 @@ function ButtonShowRdvPraticient() {
 
 function attachCancelEventListener(rdv_id, i) {
     const idBtn = "cancel_button" + i;
-    const Btn = document.getElementById(idBtn);
+    console.log(idBtn);
+    console.log(i);
+    let Btn = document.getElementById(idBtn);
     if(Btn !== null){
         console.log("je suis là");
         console.log(Btn);
@@ -90,7 +92,8 @@ function DisplayRDVPraticient(rdv){
                     '</div>' + '</div>' +
                     '<div class="card-body">' +
                     '<h5 class="card-title">Vous n\'avez pas de' + '<br>' + 'patient pour ce créneau</h5>' +
-                    '<button id="cancel_button' + i + '" class="btn btn-link link-danger link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover"> Annuler le créneau</button>' +
+                    '<input type="button" id="cancel_button' + i + '"' +
+                    /*'class="btn btn-link link-danger link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover"*/'value="Annuler le créneau"></input>' +
                     '</div>' + '</div>';
             }
             container.appendChild(card);
