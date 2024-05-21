@@ -133,8 +133,8 @@ function DisplayPastRDVPatient(past_rdv, rdv) {
             document.getElementById("retake-rdv-" + i + "-" + rdv[i].m_id).addEventListener("click", function () {
                 attachEventListener(i, rdv[i].m_id);
             });
-            }
         }
+    }
 }
 
 

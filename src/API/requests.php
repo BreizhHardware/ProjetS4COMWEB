@@ -135,14 +135,9 @@ $router->GET('/api/past-rdv-patient', ["id"], function($id){
     getPastRdvByPatient($pdo, $id);
 });
 
-$router->DELETE('/api/delete-empty', ["id"], function($id){
+$router->DELETE('/api/cancel-empty-rdv', ["id"], function($id){
     global $pdo;
-    DeleteEmptyRdv($pdo, $id);
-});
-
-$router->DELETE('/api/cancel-rdv', ["id"], function($id){
-    global $pdo;
-    CancelRDV($pdo, $id);
+    CancelEmptyRDV($pdo, $id);
 });
 
 $router->POST('/api/create-rdv', ["medID", "date", "time", "lieu"], function($medID, $date, $time, $lieu){
