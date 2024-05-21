@@ -140,6 +140,11 @@ $router->DELETE('/api/cancel-empty-rdv', ["id"], function($id){
     CancelEmptyRDV($pdo, $id);
 });
 
+$router->DELETE('/api/cancel-rdv', ["id"], function($id){
+    global $pdo;
+    CancelRDV($pdo, $id);
+});
+
 $router->POST('/api/create-rdv', ["medID", "date", "time", "lieu"], function($medID, $date, $time, $lieu){
     global $pdo;
     CreateRDV($pdo, $medID, $date, $time, $lieu);

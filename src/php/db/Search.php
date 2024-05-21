@@ -1,6 +1,5 @@
 <?php
 
-require_once '../API/src/response.php';
 // searchDoctor search doctor by name or specialty and return the result in JSON format
 function searchDoctor($pdo, $type): void
 {
