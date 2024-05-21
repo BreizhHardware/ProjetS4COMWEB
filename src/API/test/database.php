@@ -1,22 +1,6 @@
 <?php
 require_once('src/response.php');
 
-/*function dbConnect()
-{
-    try
-    {
-        $db = new PDO('pgsql:host='.DB_SERVER.';port='.DB_PORT.';dbname='.DB_NAME, DB_USER, DB_PASSWORD);
-        $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    }
-    catch (PDOException $exception)
-    {
-        error_log('Connection error: '.$exception->getMessage());
-        return false;
-    }
-    return $db;
-}*/
-
-
 function dbRequestRdvPraticien($pdo, $id){
     $statement = $pdo->prepare("SELECT rdv_date, rdv_time, concat(p_name,' ', p_surname) as patient, p_mail, p_phone
     FROM rendez_vous
@@ -129,19 +113,14 @@ function CreateRDV($pdo, $medID, $date, $time, $lieu){
     }
 }
 
-function DeleteEmptyRdv($pdo, $id)
-{
-    $statement = $pdo->prepare("SELECT p_id FROM rendez_vous WHERE rdv_id = :id");
+function CancelEmptyRDV($pdo, $id){
+    $statement = $pdo->prepare("DELETE FROM propose WHERE rdv_id = :id");
     $statement->bindParam(':id', $id);
     $statement->execute();
-    $result = $statement->fetch(PDO::FETCH_ASSOC);
-    if ($result['p_id'] == null) {
-        $statement = $pdo->prepare("DELETE FROM rendez_vous WHERE rdv_id = :id");
-        $statement->bindParam(':id', $id);
-        $statement->execute();
-        Response::HTTP200(["Success" => "RDV deleted"]);
-    }
-    Response::HTTP403(["Forbidden" => "This RDV is not empty"]);
+    $statement = $pdo->prepare("DELETE FROM rendez_vous WHERE rdv_id = :id");
+    $statement->bindParam(':id', $id);
+    $statement->execute();
+    Response::HTTP200(["Success" => "RDV deleted"]);
 }
 
 function CancelRDVFromPatient($pdo, $id){
